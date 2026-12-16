@@ -1,0 +1,8 @@
+*.ini
+*.bak*
+*.log
+__pycache__/
+essentials-data/
+*backup*/
+*.tar.gz
+.env

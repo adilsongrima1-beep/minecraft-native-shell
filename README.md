@@ -22,6 +22,8 @@ The desktop wallpaper was **made by AI (OpenAI image generation)**. The username
 
 ## Features
 
+- Minecraft-themed native cursor set (diamond sword, Steve hands, animated grass block and utility cursors), enabled by default at 24px. Options → Cursor lets you adjust the size or restore the previous theme. Some running applications need restarting. No persistent cursor process.
+
 - Nine-slot Minecraft-inspired hotbar with configurable application shortcuts.
 - Creative Inventory launcher that discovers installed desktop applications and supports search and categories.
 - Survival HUD: hearts represent battery charge, hunger icons represent available RAM; the HUD hides when the current workspace contains windows.
@@ -77,6 +79,10 @@ The expected files are `hotbar.png`, `hotbar_selection.png`, and `font/Minecraft
 ### Update an existing installation with desktop rain
 
 From the updated repository, stop Minecraft Shell and run `python3 update-rain.py`, then restart the shell. The updater preserves pins, settings, assets and wallpaper, and backs up the files it changes. New installations include rain automatically.
+
+### Update the cursor settings on an existing installation
+
+From the repository, run `python3 update-cursor.py` and restart the shell. The update backs up changed files and preserves the existing configuration. The cursor is applied on shell startup. Older standalone cursor installations may fall back to the system default on disable if the previous GTK setting was not recorded.
 
 ### Start and shortcuts
 

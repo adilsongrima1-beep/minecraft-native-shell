@@ -47,7 +47,10 @@ Scope {
             {key:"showSettingsButton",label:"Options button in inventory",desc:"The settings app remains accessible from the launcher."}]},
         {title:"System",subtitle:"Session tools and Minecraft Shell information",controls:[]},
         {title:"Displays",subtitle:"Arrange and configure connected monitors",controls:[]},
-        {title:"Devices",subtitle:"System audio, connections and hardware settings",controls:[]}
+        {title:"Devices",subtitle:"System audio, connections and hardware settings",controls:[]},
+        {title:"Cursor",subtitle:"Customize your Minecraft pointer",controls:[
+            {key:"cursorThemeEnabled",label:"Minecraft cursor",desc:"Turn off to restore your previous cursor or system default. Some apps need restarting."},
+            {key:"cursorThemeSize",label:"Minecraft cursor size",desc:"24 px is the normal size. Applies only to the Minecraft theme.",min:16,max:48,step:8,unit:" px"}]}
     ]
     component Pixel: Text {
         font.family: fontLoader.status === FontLoader.Ready ? fontLoader.name : "monospace"

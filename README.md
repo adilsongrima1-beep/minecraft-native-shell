@@ -14,6 +14,10 @@ A Minecraft-inspired native Linux desktop shell for **Hyprland and Quickshell**,
 
 ![Searchable application launcher](screenshots/creative-inventory.png)
 
+### Quick Notes and Tools
+
+![Minecraft-style utilities and notes](screenshots/quick-notes.png)
+
 The desktop wallpaper was **made by AI (OpenAI image generation)**. The username in the desktop screenshot has been obscured for privacy.
 
 ## Features
@@ -35,20 +39,49 @@ The desktop wallpaper was **made by AI (OpenAI image generation)**. The username
 
 Qt Quick / QML, Quickshell and small Python system backends. Uses existing Linux services and command-line utilities instead of reimplementing network, audio and display management. The initial prototype was inspired by Jpsb3's MinecraftHotbar; this version replaces its GTK/WebKit interface with native QML.
 
-## Installation (manual, experimental)
+## Quick setup
 
-Target: CachyOS / Arch Linux with a working Hyprland and Quickshell installation. Use an existing working `quickshell` or `quickshell-git` package; do not install both. The Lua keybinding examples assume a compatible Lua-based Hyprland version.
+You need a working **Hyprland** session and a compatible Quickshell 0.3.2-series (or newer compatible) build. This is not a standalone compositor or a replacement for your operating system.
 
-Common dependencies: Python, Qt Quick/Quickshell, NetworkManager (`nmcli`), BlueZ (`bluetoothctl`), PipeWire/WirePlumber (`wpctl`), PulseAudio-compatible utilities (`pactl`), `brightnessctl`, `playerctl`, `grim`, `slurp`, `wl-clipboard`, `zenity`, `pacman-contrib`, `swaybg` and optionally `powerprofilesctl`. Install only what is missing on your system. External-monitor brightness control is not guaranteed.
+Clone this repository from its GitHub page, open the repository folder in a terminal, and run:
 
-1. Review the source and dependencies. Back up your existing desktop config first.
-2. Obtain the hotbar PNG textures and Minecraft-compatible font from a source you have permission to use. The original implementation expects `assets/hotbar.png`, `assets/hotbar_selection.png` and `assets/font/Minecraft.otf`. See [MinecraftHotbar](https://github.com/Jpsb3/MinecraftHotbar) for the original asset layout. Third-party textures and fonts are intentionally not redistributed here.
-3. Run `bash install.sh` from the repository root. It copies source to `~/.config/quickshell/minecraft-native` and installs shell launchers. It refuses to overwrite an existing shell configuration. Set `MC_ASSET_DIR` to the directory containing the required assets; by default it uses `~/MinecraftHotbar/app/assets`.
-4. Stop your previous shell and notification daemon before starting this one. Do not start a second copy.
-5. Run `~/.local/bin/minecraft-shell start`. To launch the inventory use `~/.local/bin/minecraft-shell inventory`. For diagnostics use `~/.local/bin/minecraft-shell debug`.
-6. Configure your compositor startup and keybindings manually. For compatible Hyprland Lua configs, see `hyprland-example.lua`. Use your own existing config rather than replacing it. The optional lock screen requires a separately installed [Qylock](https://github.com/Darkkal44/qylock) Minecraft theme.
+```bash
+bash install.sh
+```
 
-The AI wallpaper is included under `wallpapers/`. To use the original wallpaper restore button, place a copy in `~/Downloads/Voxel Sunset Valley with Waterfall and Mountains.png`.
+The installer detects the distribution, checks missing commands, offers the appropriate package-manager command, and installs the shell locally. It keeps existing Quickshell variants, refuses to overwrite an installed Minecraft shell, and never enables new package repositories automatically. You may opt in to startup and shortcuts for Lua or legacy Hyprland configurations. Back up your desktop first and review shortcut conflicts; disable your old shell and notification daemon manually before starting Minecraft Shell.
+
+### Distribution compatibility
+
+| Distribution | Installer route | Status |
+|---|---|---|
+| CachyOS / Arch / EndeavourOS / Manjaro | pacman | CachyOS is the development platform; other derivatives untested |
+| Fedora | dnf | Experimental; Quickshell availability depends on release/repositories |
+| Ubuntu / Debian | apt | Experimental; may require a separately installed Quickshell build |
+| openSUSE | zypper | Experimental; Quickshell may require a separate repository |
+| NixOS / Gentoo / other | existing dependencies, user-local setup | Manual dependency setup; untested |
+
+See the [official Quickshell installation guide](https://quickshell.org/docs/v0.3.2/guide/install-setup/) for current packages, including Ubuntu PPA, Fedora COPR, Debian testing/unstable and Nix. The installer does not add external repositories, change audio stacks, or enable system services. On unsupported distributions install the dependencies yourself before running the installer. Network controls require NetworkManager and BlueZ; audio requires PipeWire/WirePlumber and a PulseAudio-compatible server. Some optional packages may have different names or not be available. The built-in display editor requires Lua-based Hyprland; the update checker uses Arch's `checkupdates`. Other compositors (including Niri, Sway and KDE) are not supported by this release.
+
+### Assets and appearance
+
+The installer generates original hotbar graphics and uses a locally available monospace font by default. For the exact appearance in the screenshots, provide compatible textures and the pixel font you have permission to use:
+
+```bash
+bash install.sh --assets /path/to/assets
+```
+
+The expected files are `hotbar.png`, `hotbar_selection.png`, and `font/Minecraft.otf`. The default asset lookup is `~/MinecraftHotbar/app/assets`. Third-party textures and fonts are not redistributed. The included wallpaper was **made by AI** and is available through Tools → Wallpaper → Restore original Minecraft wallpaper.
+
+### Start and shortcuts
+
+```bash
+~/.local/bin/minecraft-shell start
+```
+
+The launch command prevents duplicate instances of the same configuration. Open the inventory with `~/.local/bin/minecraft-shell inventory`, settings with `~/.local/bin/minecraft-shell settings`, and stop with `~/.local/bin/minecraft-shell stop`. Use `debug` for foreground diagnostics after stopping the existing instance.
+
+If you opted into integration, Super opens Inventory, Super+I opens Settings, Super+V opens Clipboard, and Super+Shift+N opens Notes. Review `hyprland-example.lua` or `hyprland-example.conf` to merge the integration manually instead. No lock-screen changes are made automatically: install and test [Qylock](https://github.com/Darkkal44/qylock) separately if desired. Neither your previous shell nor your existing login configuration is removed.
 
 ## Performance
 

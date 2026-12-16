@@ -1,13 +1,13 @@
--- Example only: merge into your existing compatible Lua-based Hyprland configuration.
--- Remove existing conflicting bindings and shell startup hooks first.
-local home = os.getenv("HOME")
-local mc = home .. "/.config/quickshell/minecraft-native/shell.qml"
-hl.on("hyprland.start", function()
-    hl.exec_cmd("qs -p " .. mc .. " -d")
-end)
+-- MINECRAFT NATIVE SHELL INTEGRATION (Lua Hyprland)
+-- Review any conflicting shortcuts and disable old shell startup separately.
+local mcHome = os.getenv("HOME")
+local mc = "\"" .. mcHome .. "/.local/bin/minecraft-shell\" "
+hl.on("hyprland.start", function() hl.exec_cmd(mc .. "start") end)
 hl.unbind("SUPER + SUPER_L")
 hl.unbind("Super_L")
-hl.bind("Super_L", hl.dsp.exec_cmd(home .. "/.local/bin/minecraft-shell inventory"), {release = true})
--- Optional, only after installing and testing Qylock's Minecraft lock screen:
--- hl.unbind("SUPER + L")
--- hl.bind("SUPER + L", hl.dsp.exec_cmd(home .. "/.local/share/quickshell-lockscreen/lock.sh minecraft"))
+hl.bind("Super_L", hl.dsp.exec_cmd(mc .. "inventory"), {release = true})
+for _, pair in ipairs({{"SUPER + I", "settings"}, {"SUPER + V", "clipboard"}, {"SUPER + SHIFT + N", "notes"}}) do
+    hl.unbind(pair[1])
+    hl.bind(pair[1], hl.dsp.exec_cmd(mc .. pair[2]))
+end
+-- Optional Qylock: install and test it separately before binding SUPER + L.

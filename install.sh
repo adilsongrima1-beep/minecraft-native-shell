@@ -1,43 +1,58 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
-base="$HOME/.config/quickshell/minecraft-native"
-assets="${MC_ASSET_DIR:-$HOME/MinecraftHotbar/app/assets}"
-command -v qs >/dev/null || { echo 'Install a compatible Quickshell package first.' >&2; exit 1; }
-[[ -f source/shell.qml ]] || { echo 'Exported source is missing.' >&2; exit 1; }
-[[ ! -e "$base" ]] || { echo "Existing configuration at $base; refusing to overwrite it." >&2; exit 1; }
-for f in hotbar.png hotbar_selection.png font/Minecraft.otf; do
-  [[ -f "$assets/$f" ]] || { echo "Missing locally supplied asset: $assets/$f" >&2; exit 1; }
-done
-mkdir -p "$base" "$HOME/.local/bin"
-cp -r source/. "$base/"
-mkdir -p "$base/assets/font"
-for f in hotbar.png hotbar_selection.png font/Minecraft.otf; do cp "$assets/$f" "$base/assets/$f"; done
-if [[ ! -e "$HOME/.local/bin/minecraft-shell" ]]; then
-cat > "$HOME/.local/bin/minecraft-shell" <<'WRAPPER'
-#!/usr/bin/env bash
-set -euo pipefail
-config="$HOME/.config/quickshell/minecraft-native/shell.qml"
-case "${1:-start}" in
-  start) qs -p "$config" kill >/dev/null 2>&1 || true; exec qs -p "$config" -d ;;
-  debug) qs -p "$config" kill >/dev/null 2>&1 || true; exec qs -p "$config" ;;
-  stop) exec qs -p "$config" kill ;;
-  inventory) exec qs -p "$config" ipc call minecraft toggle ;;
-  *) echo 'Usage: minecraft-shell start|stop|inventory|debug'; exit 2 ;;
+[[ $EUID != 0 ]] || { echo 'Run as your regular user, not root.'; exit 1; }
+[[ -f source/shell.qml ]] || { echo 'This is the release preparation kit, not the exported repository. Run python3 prepare-release.py on the development PC first.'; exit 1; }
+[[ ! -e "$HOME/.config/quickshell/minecraft-native" ]] || { echo 'Minecraft Shell already installed; no files overwritten.'; exit 1; }
+. /etc/os-release
+printf 'Minecraft Native Shell setup — %s\n' "${PRETTY_NAME:-Linux}"
+command -v Hyprland >/dev/null || command -v hyprland >/dev/null || command -v hyprctl >/dev/null || { echo 'Install Hyprland first. Other compositors are not supported.'; exit 1; }
+family=manual
+case " ${ID:-} ${ID_LIKE:-} " in
+ *' arch '*) family=arch;;
+ *' cachyos '*|*' manjaro '*|*' endeavouros '*) family=arch;;
+ *' fedora '*|*' rhel '*) family=fedora;;
+ *' opensuse '*|*' suse '*|*' opensuse-tumbleweed '*) family=suse;;
+ *' debian '*|*' ubuntu '*) family=apt;;
 esac
-WRAPPER
-chmod +x "$HOME/.local/bin/minecraft-shell"
+# One package per missing command; preserve existing audio/network services and QS variants.
+packages=()
+missing=()
+need() {
+  local cmd=$1 pkg=$2
+  if ! command -v "$cmd" >/dev/null; then
+    missing+=("$cmd")
+    [[ -z "$pkg" ]] || packages+=("$pkg")
+  fi
+}
+case $family in
+ arch) need python3 python; need fc-match fontconfig; need nmcli networkmanager; need bluetoothctl bluez-utils; need wpctl wireplumber; need pactl libpulse; need notify-send libnotify; need checkupdates pacman-contrib;;
+ fedora) need python3 python3; need fc-match fontconfig; need nmcli NetworkManager; need bluetoothctl bluez; need wpctl wireplumber; need pactl pulseaudio-utils; need notify-send libnotify;;
+ apt) need python3 python3; need fc-match fontconfig; need nmcli network-manager; need bluetoothctl bluez; need wpctl wireplumber; need pactl pulseaudio-utils; need notify-send libnotify-bin;;
+ suse) need python3 python3; need fc-match fontconfig; need nmcli NetworkManager; need bluetoothctl bluez; need wpctl wireplumber; need pactl pulseaudio-utils; need notify-send libnotify-tools;;
+ *) need python3 ''; need fc-match ''; need nmcli ''; need bluetoothctl ''; need wpctl ''; need pactl ''; need notify-send '';;
+esac
+for cmd in brightnessctl playerctl grim slurp swaybg zenity foot; do need "$cmd" "$cmd"; done
+need wl-copy wl-clipboard
+if ! command -v qs >/dev/null && ! command -v quickshell >/dev/null; then missing+=(quickshell); packages+=(quickshell); fi
+if ((${#missing[@]})); then
+  printf 'Missing commands: %s\n' "${missing[*]}"
+  if [[ $family != manual ]]; then
+    case $family in
+      arch) manager=(sudo pacman -S --needed);;
+      fedora) manager=(sudo dnf install);;
+      apt) manager=(sudo apt install);;
+      suse) manager=(sudo zypper install);;
+    esac
+    printf 'Suggested dependency command: '; printf '%q ' "${manager[@]}" "${packages[@]}"; printf '\n'
+    read -r -p 'Install these available dependencies now? [y/N] ' answer
+    if [[ ${answer,,} == y || ${answer,,} == yes ]]; then
+      if ! "${manager[@]}" "${packages[@]}"; then
+        echo 'Some packages may not be available in your repositories. See README for Quickshell installation and retry; no shell files have been installed.'; exit 1
+      fi
+    fi
+  fi
 fi
-if [[ ! -e "$HOME/.local/bin/minecraft-shell-settings" ]]; then
-cat > "$HOME/.local/bin/minecraft-shell-settings" <<'WRAPPER'
-#!/usr/bin/env bash
-exec qs -p "$HOME/.config/quickshell/minecraft-native/shell.qml" ipc call minecraft settings
-WRAPPER
-chmod +x "$HOME/.local/bin/minecraft-shell-settings"
-fi
-mkdir -p "$HOME/.local/share/applications"
-entry="$HOME/.local/share/applications/minecraft-shell-settings.desktop"
-if [[ ! -e "$entry" ]]; then
-printf '[Desktop Entry]\nType=Application\nName=Minecraft Shell Settings\nExec=%s/.local/bin/minecraft-shell-settings\nIcon=preferences-system\nCategories=Settings;\n' "$HOME" > "$entry"
-fi
-printf 'Installed. Run: %s/.local/bin/minecraft-shell start\n' "$HOME"
+command -v python3 >/dev/null || { echo 'Python 3 is required.'; exit 1; }
+command -v qs >/dev/null || command -v quickshell >/dev/null || { echo 'Quickshell 0.3.2 or newer compatible build required. See https://quickshell.org/docs/v0.3.2/guide/install-setup/'; exit 1; }
+python3 setup.py "$@"

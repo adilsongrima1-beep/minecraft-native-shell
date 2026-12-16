@@ -10,6 +10,7 @@ import Quickshell.Hyprland
 ShellRoot {
     MinecraftDesktopRain { options: mcOptions }
     MinecraftCursor { options: mcOptions }
+    MinecraftSystemTray { options: mcOptions }
     MinecraftDesktopWidgets { options: mcOptions;}
     MinecraftNotifications { options: mcOptions; id: mcNotifications; targetScreen: root.focusedScreen }
     MinecraftOsd { options: mcOptions; targetScreen: root.focusedScreen }
@@ -63,6 +64,7 @@ ShellRoot {
         property bool desktopRain: true
         property bool cursorThemeEnabled: true
         property int cursorThemeSize: 24
+        property bool systemTrayEnabled: true
         property bool widgetsEnabled: true
         property bool desktopClock: true
         property bool desktopDate: true
@@ -90,7 +92,7 @@ ShellRoot {
         inventoryOpen = false;
         settingsOpen = true;
     }
-    function resetOptions() { mcOptions.desktopRain = true; mcOptions.cursorThemeEnabled = true; mcOptions.cursorThemeSize = 24; mcOptions.hotbarEnabled = true; mcOptions.hudEnabled = true; mcOptions.hideHudWithWindows = true; mcOptions.showPlayer = true; mcOptions.showHudClock = true; mcOptions.showHearts = true; mcOptions.showHunger = true; mcOptions.dockGap = 7; mcOptions.widgetsEnabled = true; mcOptions.desktopClock = true; mcOptions.desktopDate = true; mcOptions.desktopStats = true; mcOptions.clock24h = true; mcOptions.clockSize = 55; mcOptions.widgetInset = 40; mcOptions.notificationsEnabled = true; mcOptions.toastSeconds = 7; mcOptions.toastGap = 0; mcOptions.toastWidth = 350; mcOptions.controlEnabled = true; mcOptions.controlDelay = 350; mcOptions.osdEnabled = true; mcOptions.volumeOsd = true; mcOptions.brightnessOsd = true; mcOptions.osdSeconds = 2; mcOptions.inventoryWidth = 690; mcOptions.inventoryHeight = 500; mcOptions.inventoryColor = "#c6c6c6"; mcOptions.showSettingsButton = true }
+    function resetOptions() { mcOptions.desktopRain = true; mcOptions.cursorThemeEnabled = true; mcOptions.cursorThemeSize = 24; mcOptions.systemTrayEnabled = true; mcOptions.hotbarEnabled = true; mcOptions.hudEnabled = true; mcOptions.hideHudWithWindows = true; mcOptions.showPlayer = true; mcOptions.showHudClock = true; mcOptions.showHearts = true; mcOptions.showHunger = true; mcOptions.dockGap = 7; mcOptions.widgetsEnabled = true; mcOptions.desktopClock = true; mcOptions.desktopDate = true; mcOptions.desktopStats = true; mcOptions.clock24h = true; mcOptions.clockSize = 55; mcOptions.widgetInset = 40; mcOptions.notificationsEnabled = true; mcOptions.toastSeconds = 7; mcOptions.toastGap = 0; mcOptions.toastWidth = 350; mcOptions.controlEnabled = true; mcOptions.controlDelay = 350; mcOptions.osdEnabled = true; mcOptions.volumeOsd = true; mcOptions.brightnessOsd = true; mcOptions.osdSeconds = 2; mcOptions.inventoryWidth = 690; mcOptions.inventoryHeight = 500; mcOptions.inventoryColor = "#c6c6c6"; mcOptions.showSettingsButton = true }
     MinecraftSettingsPanel {
         targetScreen: root.settingsScreen || root.focusedScreen
         opened: root.settingsOpen

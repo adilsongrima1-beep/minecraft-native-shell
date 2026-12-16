@@ -22,6 +22,12 @@ The desktop wallpaper was **made by AI (OpenAI image generation)**. The username
 
 ## Features
 
+- Minecraft-style system tray with native StatusNotifier icons, app menus, and a running-app manager. Open or close windows, and confirm termination of verified user-owned app processes. Background process controls cover identifiable tray owners, not arbitrary services. Toggle under Options → World & Widgets → System tray. Requires Quickshell SystemTray support; background process lookup uses busctl and safe signalling uses Linux pidfds.
+
+- The tray button and popup hide automatically on occupied workspaces, independently on each monitor. The popup closes and polling stops when an application opens on its workspace.
+
+- Tray icons include Open, Menu, Close app and Force close buttons. Termination controls are enabled only when the tray item can be matched to a unique, verified user-owned process. Both termination actions require confirmation.
+
 - Minecraft-themed native cursor set (diamond sword, Steve hands, animated grass block and utility cursors), enabled by default at 24px. Options → Cursor lets you adjust the size or restore the previous theme. Some running applications need restarting. No persistent cursor process.
 
 - Nine-slot Minecraft-inspired hotbar with configurable application shortcuts.
@@ -83,6 +89,10 @@ From the updated repository, stop Minecraft Shell and run `python3 update-rain.p
 ### Update the cursor settings on an existing installation
 
 From the repository, run `python3 update-cursor.py` and restart the shell. The update backs up changed files and preserves the existing configuration. The cursor is applied on shell startup. Older standalone cursor installations may fall back to the system default on disable if the previous GTK setting was not recorded.
+
+### Update the system tray on an existing installation
+
+Run `python3 update-tray.py` from the repository and restart the shell. Changed files are backed up; other settings and pinned apps remain unchanged.
 
 ### Start and shortcuts
 

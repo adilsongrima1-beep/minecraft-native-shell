@@ -46,6 +46,8 @@ The desktop wallpaper was **made by AI (OpenAI image generation)**. The username
 
 ## Features
 
+- Dedicated Minecraft-style power menu from the bottom-left Power button and top Game Menu. Lock, sleep, logout, restart and shutdown with confirmation for session-ending actions and sleep. No sudo or forced power actions.
+
 - Configurable Minecraft-style sound effects (Options → Sound Effects): notification chimes, AC connect/disconnect, low battery, UI clicks, menu open/close, app launch, hotbar equip, workspace buttons, emoji/GIF selection, volume/brightness, successful utility actions and Game Menu screenshots. Master volume, Mute All / Unmute All and individual toggles. Original generated audio is bundled; optional local game audio overrides are not redistributed. Requires `paplay` (PulseAudio-compatible PipeWire works).
 
 - Emoji & GIF inventory (Super+period), searchable emoji categories, GIPHY trending/search, hover previews, and automatic insertion into the previously focused application using wtype and wl-clipboard. The picker stays open for multiple selections; GIFs insert direct animation URLs. Emoji search works offline.

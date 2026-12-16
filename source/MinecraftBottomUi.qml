@@ -8,6 +8,7 @@ Scope {
     required property var options
     signal inventoryRequested(var screen)
     signal settingsRequested(var screen)
+    signal powerRequested(var screen)
     FontLoader { id: fontLoader; source: Qt.resolvedUrl("assets/font/Minecraft.otf") }
     SystemClock { id: timeSource; precision: SystemClock.Minutes }
     component Pixel: Text {
@@ -69,8 +70,9 @@ Scope {
                     anchors.fill: parent; spacing: 4
                     Row {
                         width: parent.width; height: 28; spacing: 4
-                        Stone { width: Math.floor((parent.width-4)/2); height: 28; label: "Inventory"; onClicked: ui.inventoryRequested(leftPanel.modelData) }
-                        Stone { width: parent.width - 4 - Math.floor((parent.width-4)/2); height: 28; label: "Options"; onClicked: ui.settingsRequested(leftPanel.modelData) }
+                        Stone { width: Math.floor((parent.width-8)/3); height: 28; label: "Inventory"; onClicked: ui.inventoryRequested(leftPanel.modelData) }
+                        Stone { width: Math.floor((parent.width-8)/3); height: 28; label: "Options"; onClicked: ui.settingsRequested(leftPanel.modelData) }
+                        Stone { width: parent.width-8-2*Math.floor((parent.width-8)/3); height: 28; label: "Power"; onClicked: ui.powerRequested(leftPanel.modelData) }
                     }
                     Flickable {
                         id: worlds; width: parent.width; height: 32; clip: true

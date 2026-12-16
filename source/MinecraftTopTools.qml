@@ -11,6 +11,7 @@ Scope {
     signal settingsRequested(var screen)
     signal inventoryRequested(var screen)
     signal utilitiesRequested(var screen)
+    signal powerRequested(var screen)
     FontLoader { id: pixel; source: Qt.resolvedUrl("assets/font/Minecraft.otf") }
     component Pixel: Text {
         font.family: pixel.status === FontLoader.Ready ? pixel.name : "monospace"
@@ -114,7 +115,7 @@ Scope {
                             RowLayout {
                                 Layout.fillWidth: true; spacing: 4
                                 Stone { label: "Screenshot"; onClicked: win.closeThen("capture") }
-                                Stone { label: "Lock"; onClicked: win.closeThen("lock") }
+                                Stone { label: "Power"; onClicked: { win.opened = false; tools.powerRequested(win.screen) } }
                                 Stone { label: "Tools"; onClicked: { win.opened=false; tools.utilitiesRequested(win.screen) } }
                             }
                             Stone { label: tools.options.notificationsEnabled ? "Do Not Disturb: OFF" : "Do Not Disturb: ON"; selected: !tools.options.notificationsEnabled; onClicked: tools.options.notificationsEnabled = !tools.options.notificationsEnabled }

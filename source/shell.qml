@@ -14,6 +14,7 @@ ShellRoot {
         settingsOpen = false
         essentials.opened = false
         emojiPicker.close()
+        powerMenu.close()
         escapeEpoch += 1
     }
     IpcHandler {
@@ -52,14 +53,20 @@ ShellRoot {
         function clipboard(): void { root.inventoryOpen = false; root.settingsOpen = false; essentials.showPage("Clipboard", root.focusedScreen); }
         function notes(): void { root.inventoryOpen = false; root.settingsOpen = false; essentials.showPage("Notes", root.focusedScreen); }
     }
+    // MINECRAFT_POWER_MENU_V1
+    MinecraftPowerMenu { id: powerMenu }
+    function openPower(screen) { root.dismissAllShellUi(); powerMenu.show(screen || root.focusedScreen) }
+    IpcHandler { target: "minecraft-power"; function open(): void { root.openPower(root.focusedScreen) } }
     MinecraftTopTools { escapeEpoch: root.escapeEpoch;
         options: mcOptions
         onSettingsRequested: screen => { root.openSettings(); root.settingsScreen = screen }
         onInventoryRequested: screen => root.toggleInventory(screen)
+        onPowerRequested: screen => root.openPower(screen)
         onUtilitiesRequested: screen => { root.inventoryOpen = false; root.settingsOpen = false; essentials.showPage("Notes", screen) }
     }
     MinecraftBottomUi {
         options: mcOptions
+        onPowerRequested: screen => root.openPower(screen)
         onInventoryRequested: screen => root.toggleInventory(screen)
         onSettingsRequested: screen => { root.openSettings(); root.settingsScreen = screen }
     }

@@ -8,16 +8,29 @@ import Quickshell.Wayland
 import Quickshell.Hyprland
 
 ShellRoot {
+    property int escapeEpoch: 0
+    function dismissAllShellUi() {
+        inventoryOpen = false
+        settingsOpen = false
+        essentials.opened = false
+        emojiPicker.close()
+        escapeEpoch += 1
+    }
+    IpcHandler {
+        target: "minecraft-escape"
+        function dismiss(): void { root.dismissAllShellUi() }
+    }
+    MinecraftEmojiPicker { id: emojiPicker; onOpening: { root.inventoryOpen = false; root.settingsOpen = false } }
     MinecraftDesktopRain { options: mcOptions }
     MinecraftCursor { options: mcOptions }
-    MinecraftSystemTray { options: mcOptions }
+    MinecraftSystemTray { escapeEpoch: root.escapeEpoch; options: mcOptions }
     MinecraftDesktopWidgets { options: mcOptions;}
     MinecraftNotifications { options: mcOptions; id: mcNotifications; targetScreen: root.focusedScreen }
     MinecraftOsd { options: mcOptions; targetScreen: root.focusedScreen }
     Variants {
         model: Quickshell.screens
         delegate: Component {
-            MinecraftControlCenter { options: mcOptions;
+            MinecraftControlCenter { escapeEpoch: root.escapeEpoch; options: mcOptions;
                 required property var modelData
                 targetScreen: modelData
                 notificationHistory: mcNotifications.history; onClearHistory: mcNotifications.clearHistory()
@@ -36,7 +49,7 @@ ShellRoot {
         function clipboard(): void { root.inventoryOpen = false; root.settingsOpen = false; essentials.showPage("Clipboard", root.focusedScreen); }
         function notes(): void { root.inventoryOpen = false; root.settingsOpen = false; essentials.showPage("Notes", root.focusedScreen); }
     }
-    MinecraftTopTools {
+    MinecraftTopTools { escapeEpoch: root.escapeEpoch;
         options: mcOptions
         onSettingsRequested: screen => { root.openSettings(); root.settingsScreen = screen }
         onInventoryRequested: screen => root.toggleInventory(screen)

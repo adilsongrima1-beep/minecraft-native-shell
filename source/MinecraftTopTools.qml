@@ -7,6 +7,7 @@ import Quickshell.Wayland
 Scope {
     id: tools
     required property var options
+    property int escapeEpoch: 0
     signal settingsRequested(var screen)
     signal inventoryRequested(var screen)
     signal utilitiesRequested(var screen)
@@ -41,6 +42,10 @@ Scope {
                 required property var modelData
                 screen: modelData
                 property bool opened: false
+                Connections {
+                    target: tools
+                    function onEscapeEpochChanged() { win.opened = false }
+                }
                 property string song: "No media playing"
                 property string playing: ""
                 property bool mediaAvailable: false

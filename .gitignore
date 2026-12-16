@@ -6,3 +6,7 @@ essentials-data/
 *backup*/
 *.tar.gz
 .env
+*.key
+giphy-logo.png
+options.ini
+pins.ini

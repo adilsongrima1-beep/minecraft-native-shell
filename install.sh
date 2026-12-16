@@ -34,6 +34,7 @@ case $family in
 esac
 for cmd in brightnessctl playerctl grim slurp swaybg zenity foot; do need "$cmd" "$cmd"; done
 need wl-copy wl-clipboard
+need wtype wtype
 if ! command -v qs >/dev/null && ! command -v quickshell >/dev/null; then missing+=(quickshell); packages+=(quickshell); fi
 if ((${#missing[@]})); then
   printf 'Missing commands: %s\n' "${missing[*]}"

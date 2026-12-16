@@ -15,6 +15,8 @@ Scope {
     readonly property var targetWorkspace: targetMonitor ? targetMonitor.activeWorkspace : null
     readonly property bool targetWorkspaceOccupied: targetWorkspace ? targetWorkspace.toplevels.values.length > 0 : false
     onTargetWorkspaceOccupiedChanged: if (targetWorkspaceOccupied) opened = false
+    property int escapeEpoch: 0
+    onEscapeEpochChanged: tray.opened = false
     property bool opened: false
     property int page: 0
     property var windows: []

@@ -11,6 +11,8 @@ Scope {
     property var targetScreen
     property var notificationHistory: []
     signal clearHistory()
+    property int escapeEpoch: 0
+    onEscapeEpochChanged: cc.opened = false
     property bool opened: false
     property string page: "Connect"
     property var state: ({network:{},bluetooth:{},audio:{},brightness:{}})

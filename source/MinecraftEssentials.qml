@@ -93,6 +93,7 @@ Scope {
             border.color: "#202020"
             focus: tools.opened
             Keys.onEscapePressed: tools.opened = false
+            Shortcut { sequence: "Escape"; onActivated: tools.opened = false }
 
             Pixel {
                 id: titleLabel

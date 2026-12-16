@@ -2,7 +2,7 @@
 
 A Minecraft-inspired native Linux desktop shell for **Hyprland and Quickshell**, developed iteratively on CachyOS. It brings the look of Minecraft's inventory, survival HUD and menus to the desktop without using a browser-based shell.
 
-> v1.0 preview — developed and used on a dual-monitor CachyOS setup. Other distributions and hardware have not been independently tested.
+> v1.1 preview — developed and used on a dual-monitor CachyOS setup. Other distributions and hardware have not been independently tested.
 
 ## Screenshots
 
@@ -21,6 +21,9 @@ A Minecraft-inspired native Linux desktop shell for **Hyprland and Quickshell**,
 The desktop wallpaper was **made by AI (OpenAI image generation)**. The username in the desktop screenshot has been obscured for privacy.
 
 ## Features
+
+- Emoji & GIF inventory (Super+period), searchable emoji categories, GIPHY trending/search, hover previews, and automatic insertion into the previously focused application using wtype and wl-clipboard. The picker stays open for multiple selections; GIFs insert direct animation URLs. Emoji search works offline.
+- Escape dismisses open shell panels, including the emoji picker, with optional non-consuming Hyprland integration. Normal applications still receive Escape.
 
 - Minecraft-style system tray with native StatusNotifier icons, app menus, and a running-app manager. Open or close windows, and confirm termination of verified user-owned app processes. Background process controls cover identifiable tray owners, not arbitrary services. Toggle under Options → World & Widgets → System tray. Requires Quickshell SystemTray support; background process lookup uses busctl and safe signalling uses Linux pidfds.
 
@@ -94,6 +97,28 @@ From the repository, run `python3 update-cursor.py` and restart the shell. The u
 
 Run `python3 update-tray.py` from the repository and restart the shell. Changed files are backed up; other settings and pinned apps remain unchanged.
 
+### Emoji & GIF picker and Escape dismissal
+
+New installations include both features. On existing installations, run these commands in the repository, in this order:
+
+```bash
+python3 update-emoji.py
+python3 update-escape.py
+```
+
+Restart Minecraft Shell and reload Hyprland. Use **Super + period** to open the picker. The emoji picker uses `wl-clipboard` and `wtype` (install them through your distribution if missing). It verifies the original focused window before pasting and falls back to clipboard copy if insertion is unavailable. The receiving app controls GIF embedding.
+
+GIF search requires your own GIPHY API key and official attribution logo. Create a key at https://developers.giphy.com/dashboard/ and run:
+
+```bash
+python3 update-emoji.py --giphy-key
+python3 update-emoji.py --check-giphy
+```
+
+If automatic attribution setup fails, download the official Powered by GIPHY PNG and use `python3 update-emoji.py --giphy-logo /path/to/logo.png`. Credentials and logo remain in your local configuration outside the repository. Never commit your key. Searches are sent to GIPHY only when using the GIF tab; the API has its own rate limits and terms.
+
+Escape integration passes the key through to applications and dismisses shell panels simultaneously. If you do not want this global binding, omit the Escape entry in your Hyprland configuration. Existing custom shortcut conflicts should be reviewed manually.
+
 ### Start and shortcuts
 
 ```bash
@@ -102,7 +127,7 @@ Run `python3 update-tray.py` from the repository and restart the shell. Changed 
 
 The launch command prevents duplicate instances of the same configuration. Open the inventory with `~/.local/bin/minecraft-shell inventory`, settings with `~/.local/bin/minecraft-shell settings`, and stop with `~/.local/bin/minecraft-shell stop`. Use `debug` for foreground diagnostics after stopping the existing instance.
 
-If you opted into integration, Super opens Inventory, Super+I opens Settings, Super+V opens Clipboard, and Super+Shift+N opens Notes. Review `hyprland-example.lua` or `hyprland-example.conf` to merge the integration manually instead. No lock-screen changes are made automatically: install and test [Qylock](https://github.com/Darkkal44/qylock) separately if desired. Neither your previous shell nor your existing login configuration is removed.
+If you opted into integration, Super opens Inventory, Super+I opens Settings, Super+V opens Clipboard, Super+Shift+N opens Notes, Super+period opens Emoji & GIFs, and Escape dismisses shell panels. Review `hyprland-example.lua` or `hyprland-example.conf` to merge the integration manually instead. No lock-screen changes are made automatically: install and test [Qylock](https://github.com/Darkkal44/qylock) separately if desired. Neither your previous shell nor your existing login configuration is removed.
 
 ## Performance
 

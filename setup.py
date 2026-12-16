@@ -73,7 +73,9 @@ case "${1:-start}" in
   settings) exec "$qsbin" -p "$config" ipc call minecraft settings ;;
   clipboard) exec "$qsbin" -p "$config" ipc call essentials clipboard ;;
   notes) exec "$qsbin" -p "$config" ipc call essentials notes ;;
-  *) echo 'Usage: minecraft-shell start|stop|debug|inventory|settings|clipboard|notes'; exit 2 ;;
+  emoji) exec "$qsbin" -p "$config" ipc call minecraft-emoji toggle ;;
+  dismiss) exec "$qsbin" -p "$config" ipc call minecraft-escape dismiss ;;
+  *) echo 'Usage: minecraft-shell start|stop|debug|inventory|settings|clipboard|notes|emoji|dismiss'; exit 2 ;;
 esac
 '''
 for dest,content in [(bin_dir/'minecraft-shell',wrapper),(bin_dir/'minecraft-shell-settings','#!/usr/bin/env bash\nexec "$HOME/.local/bin/minecraft-shell" settings\n')]:

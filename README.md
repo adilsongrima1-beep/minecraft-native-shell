@@ -6,17 +6,41 @@ A Minecraft-inspired native Linux desktop shell for **Hyprland and Quickshell**,
 
 ## Screenshots
 
-### Desktop
+### Desktop & animated rain
 
-![Minecraft-themed desktop with HUD, workspaces and clock](screenshots/desktop.png)
+![Minecraft desktop with rain, survival HUD, hotbar and workspaces](screenshots/desktop.png)
 
 ### Creative Inventory
 
 ![Searchable application launcher](screenshots/creative-inventory.png)
 
+### Shell Options
+
+![Minecraft-style settings and customization](screenshots/settings.png)
+
+### Emoji Inventory
+
+![Searchable emoji picker](screenshots/emoji-picker.png)
+
+### GIF Inventory
+
+![GIPHY search and previews](screenshots/gif-picker.png)
+
 ### Quick Notes and Tools
 
-![Minecraft-style utilities and notes](screenshots/quick-notes.png)
+![Notes and desktop utilities](screenshots/quick-notes.png)
+
+### Game Menu
+
+![Top-edge hover menu and media controls](screenshots/minecraft-game-menu.png)
+
+### Control Centre
+
+![Left-edge system controls](screenshots/minecraft-control-centre.png)
+
+### System Tray
+
+![Tray icons and running-app controls](screenshots/minecraft-system-tray.png)
 
 The desktop wallpaper was **made by AI (OpenAI image generation)**. The username in the desktop screenshot has been obscured for privacy.
 

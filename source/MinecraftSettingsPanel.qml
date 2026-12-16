@@ -24,6 +24,7 @@ Scope {
             {key:"showHearts",label:"Battery hearts"},{key:"showHunger",label:"Available RAM hunger meter"},
             {key:"dockGap",label:"Bottom spacing",min:0,max:30,step:1,unit:" px"}]},
         {title:"World & Widgets",subtitle:"Arrange the widgets behind your windows",controls:[
+            {key:"desktopRain",label:"Minecraft rain",desc:"Light rain and slow glass droplets. Enabled by default; pauses on occupied workspaces."},
             {key:"widgetsEnabled",label:"Desktop widgets"},{key:"desktopClock",label:"Large desktop clock"},
             {key:"desktopDate",label:"Desktop date"},{key:"desktopStats",label:"World status card",desc:"Memory, storage and system uptime."},
             {key:"clock24h",label:"24-hour clock",desc:"Turn off for AM/PM time."},

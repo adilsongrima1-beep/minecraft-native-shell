@@ -26,6 +26,7 @@ The desktop wallpaper was **made by AI (OpenAI image generation)**. The username
 - Creative Inventory launcher that discovers installed desktop applications and supports search and categories.
 - Survival HUD: hearts represent battery charge, hunger icons represent available RAM; the HUD hides when the current workspace contains windows.
 - Ten numbered workspace buttons, a bottom-right clock and desktop-only system widgets.
+- Optional Minecraft-style desktop rain, enabled by default, with slow-moving glass droplets. Toggle in Options → World & Widgets → Minecraft rain. Updates approximately 20 times per second per empty workspace and stops when windows are present. Native QML rectangles; no video or browser. Live performance has not yet been benchmarked.
 - Advancement-style notifications with history and Do Not Disturb.
 - Auto-hiding left control centre for Wi-Fi, Ethernet, Bluetooth, VPN, audio, microphone and brightness.
 - Top-centre hover menu with media controls and utilities.
@@ -72,6 +73,10 @@ bash install.sh --assets /path/to/assets
 ```
 
 The expected files are `hotbar.png`, `hotbar_selection.png`, and `font/Minecraft.otf`. The default asset lookup is `~/MinecraftHotbar/app/assets`. Third-party textures and fonts are not redistributed. The included wallpaper was **made by AI** and is available through Tools → Wallpaper → Restore original Minecraft wallpaper.
+
+### Update an existing installation with desktop rain
+
+From the updated repository, stop Minecraft Shell and run `python3 update-rain.py`, then restart the shell. The updater preserves pins, settings, assets and wallpaper, and backs up the files it changes. New installations include rain automatically.
 
 ### Start and shortcuts
 

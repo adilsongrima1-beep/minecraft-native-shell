@@ -46,6 +46,8 @@ The desktop wallpaper was **made by AI (OpenAI image generation)**. The username
 
 ## Features
 
+- Configurable Minecraft-style sound effects (Options → Sound Effects): notification chimes, AC connect/disconnect, low battery, UI clicks, menu open/close, app launch, hotbar equip, workspace buttons, emoji/GIF selection, volume/brightness, successful utility actions and Game Menu screenshots. Master volume, Mute All / Unmute All and individual toggles. Original generated audio is bundled; optional local game audio overrides are not redistributed. Requires `paplay` (PulseAudio-compatible PipeWire works).
+
 - Emoji & GIF inventory (Super+period), searchable emoji categories, GIPHY trending/search, hover previews, and automatic insertion into the previously focused application using wtype and wl-clipboard. The picker stays open for multiple selections; GIFs insert direct animation URLs. Emoji search works offline.
 - Escape dismisses open shell panels, including the emoji picker, with optional non-consuming Hyprland integration. Normal applications still receive Escape.
 
@@ -142,6 +144,12 @@ python3 update-emoji.py --check-giphy
 If automatic attribution setup fails, download the official Powered by GIPHY PNG and use `python3 update-emoji.py --giphy-logo /path/to/logo.png`. Credentials and logo remain in your local configuration outside the repository. Never commit your key. Searches are sent to GIPHY only when using the GIF tab; the API has its own rate limits and terms.
 
 Escape integration passes the key through to applications and dismisses shell panels simultaneously. If you do not want this global binding, omit the Escape entry in your Hyprland configuration. Existing custom shortcut conflicts should be reviewed manually.
+
+### Sound effects
+
+New installations include the original generated sound pack. Existing users can run `python3 update-sounds.py` from the repository and restart the shell. Install `paplay` (Arch/CachyOS: `libpulse`; Debian/Ubuntu: `pulseaudio-utils`; Fedora: `pulseaudio-utils`; other distributions: your PulseAudio client utilities). Options → Sound Effects includes master mute, per-event switches, test buttons and volume. Sound playback is local, with at most four short concurrent players and a single four-second AC-state poll when power sounds are enabled. The first power sample is silent. Do Not Disturb suppresses notification sounds.
+
+For authentic Minecraft sounds, run `python3 update-sounds.py --minecraft-assets ~/.minecraft/assets` (or use `~/.fastclient/assets` for FastClient). All UI actions share the classic button click; notifications, charger, low battery and successful saves use distinct game effects when available. Individual toggles remain independent. Locally imported audio stays in the user data directory and is never committed. Missing game assets retain the original generated fallback.
 
 ### Start and shortcuts
 

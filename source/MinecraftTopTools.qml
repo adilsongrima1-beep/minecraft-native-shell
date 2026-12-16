@@ -32,7 +32,7 @@ Scope {
         Rectangle { x: parent.width-4; y: 2; width: 2; height: parent.height-4; color: "#454545" }
         Pixel { anchors.fill: parent; anchors.margins: 5; text: stone.label; color: "white"; fontSizeMode: Text.Fit; minimumPixelSize: 9; style: Text.Outline; styleColor: "#454545" }
         HoverHandler { id: hover; blocking: false; cursorShape: stone.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor }
-        TapHandler { onTapped: stone.clicked() }
+        TapHandler { onTapped: { MinecraftSoundHub.play("click"); stone.clicked() } }
     }
     Variants {
         model: Quickshell.screens
@@ -62,7 +62,7 @@ Scope {
                 WlrLayershell.namespace: "minecraft-native-top-tools"
                 WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
                 mask: Region { item: panel }
-                onOpenedChanged: if (opened) refresh()
+                onOpenedChanged: { if (opened) refresh(); MinecraftSoundHub.play(opened ? "open" : "close"); }
                 Process {
                     id: poll
                     command: ["python3", Quickshell.env("HOME") + "/.config/quickshell/minecraft-native/top_tools_backend.py", "media"]
@@ -72,7 +72,7 @@ Scope {
                 Timer { id: hide; interval: 400; onTriggered: if (!pointer.hovered) win.opened = false }
                 Timer { id: delayed; interval: 350; onTriggered: {
                     if (win.pending === "lock") win.action(["bash", Quickshell.env("HOME") + "/.local/share/quickshell-lockscreen/lock.sh", "minecraft"])
-                    else if (win.pending === "capture") win.action(["python3", Quickshell.env("HOME") + "/.config/quickshell/minecraft-native/top_tools_backend.py", "capture"])
+                    else if (win.pending === "capture") { MinecraftSoundHub.play("capture"); win.action(["python3", Quickshell.env("HOME") + "/.config/quickshell/minecraft-native/top_tools_backend.py", "capture"]) }
                 } }
                 Item {
                     id: panel

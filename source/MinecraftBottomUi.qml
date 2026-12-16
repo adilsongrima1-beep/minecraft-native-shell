@@ -28,7 +28,7 @@ Scope {
         Rectangle { x: 2; y: parent.height-4; width: parent.width-4; height: 2; color: "#353535" }
         Rectangle { x: parent.width-4; y: 2; width: 2; height: parent.height-4; color: "#353535" }
         Pixel { anchors.fill: parent; anchors.margins: 4; text: stone.label; font.pixelSize: 13; fontSizeMode: Text.Fit; minimumPixelSize: 9 }
-        MouseArea { id: pointer; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: stone.clicked() }
+        MouseArea { id: pointer; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { MinecraftSoundHub.play("click"); stone.clicked() } }
     }
     Variants {
         model: Quickshell.screens
@@ -43,6 +43,7 @@ Scope {
                 readonly property var spaces: Array.from(Hyprland.workspaces.values).filter(w => w.id > 0)
                 readonly property var worldIds: Array.from({length: 10}, (_, i) => i+1).concat(spaces.filter(w => w.id > 10).map(w => w.id))
                 function switchWorld(n) {
+                    MinecraftSoundHub.play("world");
                     const existing = spaces.find(w => w.id === n);
                     if (Hyprland.usingLua) {
                         let command = "";

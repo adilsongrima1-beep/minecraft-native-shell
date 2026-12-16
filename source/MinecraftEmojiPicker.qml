@@ -9,6 +9,7 @@ import Quickshell.Hyprland
 Scope {
     id: picker
     property bool opened: false
+    onOpenedChanged: MinecraftSoundHub.play(opened ? "open" : "close")
     property string previousAddress: ""
     property bool searchFocus: false
     property bool capturePending: false
@@ -55,6 +56,7 @@ Scope {
         Qt.callLater(() => query.forceActiveFocus());
     }
     function copy(value) {
+        MinecraftSoundHub.play("emoji");
         // Release the layer-shell keyboard grab but keep the picker visible.
         searchFocus = false;
         query.focus = false;
@@ -127,7 +129,7 @@ Scope {
         Rectangle { x: 3; y: 3; width: parent.width-6; height: 2; color: "#a2a2a2" }
         Rectangle { x: 3; y: parent.height-5; width: parent.width-6; height: 2; color: "#242424" }
         Pixel { anchors.fill: parent; anchors.margins: 6; text: b.label; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; fontSizeMode: Text.Fit; minimumPixelSize: 9 }
-        MouseArea { id: mouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: b.clicked() }
+        MouseArea { id: mouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { MinecraftSoundHub.play("click"); b.clicked() } }
     }
     PanelWindow {
         id: panel

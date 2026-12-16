@@ -12,6 +12,7 @@ Scope {
     property var targetScreen
     property var chosenScreen: null
     property bool opened: false
+    onOpenedChanged: MinecraftSoundHub.play(opened ? "open" : "close")
     property string page: "Notes"
     property string status: ""
     property var shelf: []
@@ -38,7 +39,7 @@ Scope {
         stderr: StdioCollector { onStreamFinished: { if (text.trim().length > 0) tools.status = text.trim().slice(0, 400) } }
         stdout: StdioCollector { onStreamFinished: {
             try {
-                let r=JSON.parse(text); tools.status=r.message || "Done"
+                let r=JSON.parse(text); tools.status=r.message || "Done"; if (r.ok && ["notes-save","clipboard-write","clipboard-read","wallpaper-original","wallpaper-choose","power-set"].includes(r.op)) MinecraftSoundHub.play("success")
                 if (r.op==="notes-read" && r.ok && !notes.dirty) notes.text=r.value || ""
                 if (r.op==="notes-save" && r.ok && notes.text===r.saved) notes.dirty=false
                 if (r.op==="clipboard-read" && r.ok && r.value) {
@@ -69,7 +70,7 @@ Scope {
             hoverEnabled: true
             enabled: b.enabled
             cursorShape: Qt.PointingHandCursor
-            onClicked: b.clicked()
+            onClicked: { MinecraftSoundHub.play("click"); b.clicked() }
         }
     }
     // Explicit geometry: no nested RowLayout/ColumnLayout/StackLayout.

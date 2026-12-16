@@ -39,6 +39,9 @@ ShellRoot {
     }
 
     id: root
+    Binding { target: MinecraftSoundHub; property: "options"; value: mcOptions }
+    onInventoryOpenChanged: MinecraftSoundHub.play(inventoryOpen ? "open" : "close")
+    onSettingsOpenChanged: MinecraftSoundHub.play(settingsOpen ? "open" : "close")
     MinecraftEssentials {
         id: essentials
         targetScreen: root.focusedScreen
@@ -66,6 +69,23 @@ ShellRoot {
     Settings {
         id: mcOptions
         fileName: Quickshell.env("HOME") + "/.config/quickshell/minecraft-native/options.ini"
+        property bool soundMuted: false
+        property int soundVolume: 35
+        property bool soundNotification: true
+        property bool soundCharge: true
+        property bool soundUnplug: true
+        property bool soundLowBattery: true
+        property bool soundClick: true
+        property bool soundOpen: true
+        property bool soundClose: true
+        property bool soundLaunch: true
+        property bool soundEquip: true
+        property bool soundWorld: true
+        property bool soundEmoji: true
+        property bool soundVolumeFeedback: true
+        property bool soundBrightness: true
+        property bool soundSuccess: true
+        property bool soundCapture: true
         property bool hotbarEnabled: true
         property bool hudEnabled: true
         property bool hideHudWithWindows: true
@@ -105,7 +125,7 @@ ShellRoot {
         inventoryOpen = false;
         settingsOpen = true;
     }
-    function resetOptions() { mcOptions.desktopRain = true; mcOptions.cursorThemeEnabled = true; mcOptions.cursorThemeSize = 24; mcOptions.systemTrayEnabled = true; mcOptions.hotbarEnabled = true; mcOptions.hudEnabled = true; mcOptions.hideHudWithWindows = true; mcOptions.showPlayer = true; mcOptions.showHudClock = true; mcOptions.showHearts = true; mcOptions.showHunger = true; mcOptions.dockGap = 7; mcOptions.widgetsEnabled = true; mcOptions.desktopClock = true; mcOptions.desktopDate = true; mcOptions.desktopStats = true; mcOptions.clock24h = true; mcOptions.clockSize = 55; mcOptions.widgetInset = 40; mcOptions.notificationsEnabled = true; mcOptions.toastSeconds = 7; mcOptions.toastGap = 0; mcOptions.toastWidth = 350; mcOptions.controlEnabled = true; mcOptions.controlDelay = 350; mcOptions.osdEnabled = true; mcOptions.volumeOsd = true; mcOptions.brightnessOsd = true; mcOptions.osdSeconds = 2; mcOptions.inventoryWidth = 690; mcOptions.inventoryHeight = 500; mcOptions.inventoryColor = "#c6c6c6"; mcOptions.showSettingsButton = true }
+    function resetOptions() { mcOptions.soundMuted = false; mcOptions.soundVolume = 35; mcOptions.soundNotification = true; mcOptions.soundCharge = true; mcOptions.soundUnplug = true; mcOptions.soundLowBattery = true; mcOptions.soundClick = true; mcOptions.soundOpen = true; mcOptions.soundClose = true; mcOptions.soundLaunch = true; mcOptions.soundEquip = true; mcOptions.soundWorld = true; mcOptions.soundEmoji = true; mcOptions.soundVolumeFeedback = true; mcOptions.soundBrightness = true; mcOptions.soundSuccess = true; mcOptions.soundCapture = true; mcOptions.desktopRain = true; mcOptions.cursorThemeEnabled = true; mcOptions.cursorThemeSize = 24; mcOptions.systemTrayEnabled = true; mcOptions.hotbarEnabled = true; mcOptions.hudEnabled = true; mcOptions.hideHudWithWindows = true; mcOptions.showPlayer = true; mcOptions.showHudClock = true; mcOptions.showHearts = true; mcOptions.showHunger = true; mcOptions.dockGap = 7; mcOptions.widgetsEnabled = true; mcOptions.desktopClock = true; mcOptions.desktopDate = true; mcOptions.desktopStats = true; mcOptions.clock24h = true; mcOptions.clockSize = 55; mcOptions.widgetInset = 40; mcOptions.notificationsEnabled = true; mcOptions.toastSeconds = 7; mcOptions.toastGap = 0; mcOptions.toastWidth = 350; mcOptions.controlEnabled = true; mcOptions.controlDelay = 350; mcOptions.osdEnabled = true; mcOptions.volumeOsd = true; mcOptions.brightnessOsd = true; mcOptions.osdSeconds = 2; mcOptions.inventoryWidth = 690; mcOptions.inventoryHeight = 500; mcOptions.inventoryColor = "#c6c6c6"; mcOptions.showSettingsButton = true }
     MinecraftSettingsPanel {
         targetScreen: root.settingsScreen || root.focusedScreen
         opened: root.settingsOpen
@@ -158,10 +178,12 @@ ShellRoot {
         return null;
     }
     function setPin(i, appId) {
+        MinecraftSoundHub.play("equip");
         let p = pins.slice(); p[i] = appId; prefs.pinsJson = JSON.stringify(p);
     }
     function launch(a) {
         if (!a) return;
+        MinecraftSoundHub.play("launch");
         inventoryOpen = false;
         if (a.runInTerminal && a.command.length > 0) {
             Quickshell.execDetached({command: ["foot"].concat(Array.from(a.command)), workingDirectory: a.workingDirectory});
@@ -198,7 +220,7 @@ ShellRoot {
         Rectangle { x: 2; y: parent.height - 4; width: parent.width - 4; height: 2; color: "#444444" }
         Rectangle { x: parent.width - 4; y: 2; width: 2; height: parent.height - 4; color: "#444444" }
         Text { anchors.centerIn: parent; width: parent.width - 10; height: parent.height - 6; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; fontSizeMode: Text.Fit; minimumPixelSize: 8; clip: true; text: b.label; color: "white"; font.family: mcFont.name; font.pixelSize: 13; style: Text.Outline; styleColor: "#444444" }
-        MouseArea { id: hover; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: b.clicked() }
+        MouseArea { id: hover; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { MinecraftSoundHub.play("click"); b.clicked() } }
     }
     component InventorySlot: Rectangle {
         color: "#8b8b8b"; border.width: 1; border.color: "#a5a5a5"
@@ -244,7 +266,7 @@ ShellRoot {
                             text: mcOptions.showPlayer ? (Quickshell.env("USER") || "Player") : ""
                             font.family: mcFont.name; font.pixelSize: 13
                             color: "white"; style: Text.Outline; styleColor: "#151515"
-                            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.toggleInventory(dock.screen) }
+                            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { MinecraftSoundHub.play("click"); root.toggleInventory(dock.screen) } }
                         }
                         MinecraftHudStats {
                         showHearts: mcOptions.showHearts; showHunger: mcOptions.showHunger
@@ -363,7 +385,7 @@ ShellRoot {
                             Rectangle { anchors.fill: parent; anchors.margins: 2; color: "#40ffffff"; visible: root.selectedSlot === bottomSlot.index }
                             Image { anchors.centerIn: parent; width: 32; height: 32; source: bottomSlot.app ? Quickshell.iconPath(bottomSlot.app.icon, "application-x-executable") : ""; fillMode: Image.PreserveAspectFit }
 
-                            MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton | Qt.RightButton; cursorShape: Qt.PointingHandCursor; onClicked: mouse => { root.selectedSlot = bottomSlot.index; if (mouse.button === Qt.RightButton) root.setPin(bottomSlot.index, ""); else { root.editSlot = bottomSlot.index; search.forceActiveFocus(); } } }
+                            MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton | Qt.RightButton; cursorShape: Qt.PointingHandCursor; onClicked: mouse => { MinecraftSoundHub.play("click"); root.selectedSlot = bottomSlot.index; if (mouse.button === Qt.RightButton) root.setPin(bottomSlot.index, ""); else { root.editSlot = bottomSlot.index; search.forceActiveFocus(); } } }
                         }
                     }
                 }

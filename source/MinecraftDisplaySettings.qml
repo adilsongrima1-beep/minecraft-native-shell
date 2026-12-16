@@ -68,7 +68,7 @@ ColumnLayout {
         id: b; property string label: ""; signal clicked(); implicitHeight: 34; implicitWidth: 105
         color: !enabled?"#353535":mouse.containsMouse?"#768b52":"#555555"; border.width: 2; border.color: "#171717"
         Pixel { anchors.fill: parent; anchors.margins: 5; text: b.label; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; fontSizeMode: Text.Fit; minimumPixelSize: 10 }
-        MouseArea { id: mouse; anchors.fill: parent; hoverEnabled: true; onClicked: b.clicked() }
+        MouseArea { id: mouse; anchors.fill: parent; hoverEnabled: true; onClicked: { MinecraftSoundHub.play("click"); b.clicked() } }
     }
     Rectangle {
         id: canvas; Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 155; Layout.preferredHeight: 245

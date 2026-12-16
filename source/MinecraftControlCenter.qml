@@ -57,7 +57,7 @@ Scope {
         if (job.running) { message = "Another action is running"; return; }
         message = "Working..."; job.command = ["python3", backend].concat(args); job.running = true;
     }
-    onOpenedChanged: if (opened) refresh()
+    onOpenedChanged: { if (opened) refresh(); MinecraftSoundHub.play(opened ? "open" : "close"); }
     Process {
         id: poll
         command: ["python3", cc.backend, "snapshot"]
@@ -88,7 +88,7 @@ Scope {
         Rectangle { x: parent.width-4; y: 2; width: 2; height: parent.height-4; color: "#454545" }
         PixelText { anchors.fill: parent; anchors.margins: 5; text: button.label; color: "white"; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; font.pixelSize: 13; fontSizeMode: Text.Fit; minimumPixelSize: 9; elide: Text.ElideRight; style: Text.Outline; styleColor: "#414141" }
         HoverHandler { id: bh; blocking: false; cursorShape: Qt.PointingHandCursor }
-        TapHandler { onTapped: button.clicked() }
+        TapHandler { onTapped: { MinecraftSoundHub.play("click"); button.clicked() } }
     }
     component Heading: PixelText { font.pixelSize: 16; Layout.fillWidth: true; Layout.topMargin: 7 }
     component DeviceRow: MCButton { Layout.fillWidth: true; implicitHeight: 36 }

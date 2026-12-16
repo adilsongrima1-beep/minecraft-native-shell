@@ -49,7 +49,7 @@ Scope {
         if (job.running) return;
         pending = null; message = "Working..."; job.command = ["python3", tray.backend].concat(args); job.running = true
     }
-    onOpenedChanged: { if (opened) refresh(); else pending = null }
+    onOpenedChanged: { if (opened) refresh(); else pending = null; MinecraftSoundHub.play(opened ? "open" : "close"); }
     Connections { target: tray.options; function onSystemTrayEnabledChanged() { if (!tray.options.systemTrayEnabled) tray.opened = false } }
     Process {
         id: poll
@@ -84,7 +84,7 @@ Scope {
         Rectangle { x: 3; y: 3; width: parent.width-6; height: 2; color: "#a5a5a5" }
         Rectangle { x: 3; y: parent.height-5; width: parent.width-6; height: 2; color: "#292929" }
         Pixel { anchors.fill: parent; anchors.margins: 5; text: stone.label; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; fontSizeMode: Text.Fit; minimumPixelSize: 9; elide: Text.ElideRight }
-        MouseArea { id: pointer; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: stone.clicked() }
+        MouseArea { id: pointer; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { MinecraftSoundHub.play("click"); stone.clicked() } }
     }
     Variants {
         model: Quickshell.screens

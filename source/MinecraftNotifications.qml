@@ -30,7 +30,7 @@ Scope {
         imageSupported: true
         actionsSupported: false
         keepOnReload: true
-        onNotification: n => { service.remember(n); n.tracked = service.options.notificationsEnabled }
+        onNotification: n => { service.remember(n); n.tracked = service.options.notificationsEnabled; if (service.options.notificationsEnabled) MinecraftSoundHub.play("notification"); }
     }
     PanelWindow {
         id: popup
@@ -85,7 +85,7 @@ Scope {
                             Text { width: parent.width; visible: text.length > 0; text: toast.note.body; color: "#c6c6c6"; font.family: pixelFont.name; font.pixelSize: 12; wrapMode: Text.WrapAnywhere; maximumLineCount: 3; elide: Text.ElideRight; textFormat: Text.PlainText }
                         }
                         Text { anchors.top: parent.top; anchors.right: parent.right; anchors.margins: 10; text: "X"; color: hover.containsMouse ? "#ffffff" : "#888888"; font.family: pixelFont.name; font.pixelSize: 12 }
-                        MouseArea { id: hover; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: toast.note.dismiss() }
+                        MouseArea { id: hover; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { MinecraftSoundHub.play("click"); toast.note.dismiss() } }
                     }
                     Timer {
                         interval: service.options.toastSeconds * 1000

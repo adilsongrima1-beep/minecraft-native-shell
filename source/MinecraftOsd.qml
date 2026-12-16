@@ -31,7 +31,7 @@ Scope {
     onVolumeValueChanged: audioChanged()
     onVolumeMutedChanged: audioChanged()
     Timer { interval: 1800; running: true; onTriggered: osd.audioReady = true }
-    Timer { id: audioTimer; interval: 60; onTriggered: osd.popup("Volume", osd.volumeValue, osd.volumeMuted) }
+    Timer { id: audioTimer; interval: 60; onTriggered: { MinecraftSoundHub.play("volume"); osd.popup("Volume", osd.volumeValue, osd.volumeMuted); } }
     Timer { id: hideTimer; interval: osd.options.osdSeconds * 1000; onTriggered: osd.shown = false }
     Process {
         id: backlightWatcher
@@ -43,7 +43,7 @@ Scope {
                 if (!line.trim() || !Number.isFinite(value) || value < 0 || value > 100) return;
                 let previous = osd.brightnessValue;
                 osd.brightnessValue = value;
-                if (previous >= 0 && previous !== value) osd.popup("Brightness", value, false);
+                if (previous >= 0 && previous !== value) { MinecraftSoundHub.play("brightness"); osd.popup("Brightness", value, false); }
             }
         }
         onExited: (code, status) => { if (code !== 0) retry.restart(); }

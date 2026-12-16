@@ -51,7 +51,26 @@ Scope {
         {title:"Devices",subtitle:"System audio, connections and hardware settings",controls:[]},
         {title:"Cursor",subtitle:"Customize your Minecraft pointer",controls:[
             {key:"cursorThemeEnabled",label:"Minecraft cursor",desc:"Turn off to restore your previous cursor or system default. Some apps need restarting."},
-            {key:"cursorThemeSize",label:"Minecraft cursor size",desc:"24 px is the normal size. Applies only to the Minecraft theme.",min:16,max:48,step:8,unit:" px"}]}
+            {key:"cursorThemeSize",label:"Minecraft cursor size",desc:"24 px is the normal size. Applies only to the Minecraft theme.",min:16,max:48,step:8,unit:" px"}]},
+        {title:"Sound Effects",subtitle:"Minecraft desktop audio. Mute all temporarily without losing your choices.",controls:[
+            {key:"soundMuted",label:"Mute all sounds",desc:"Master mute. Your individual sound choices are preserved."},
+            {key:"soundVolume",label:"Sound volume",min:0,max:100,step:5,unit:"%"},
+            {"key":"soundNotification","label":"Achievement notification","desc":"Play a chime when a new notification appears."},
+            {"key":"soundCharge","label":"Charger connected","desc":"Play when AC power is connected."},
+            {"key":"soundUnplug","label":"Charger disconnected","desc":"Play when switching to battery power."},
+            {"key":"soundLowBattery","label":"Low battery","desc":"Warn once when battery falls to 15% while unplugged."},
+            {"key":"soundClick","label":"Classic UI clicks","desc":"Short clicks on shell buttons."},
+            {"key":"soundOpen","label":"Open menus","desc":"Opening the inventory, settings, tools, tray or emoji picker."},
+            {"key":"soundClose","label":"Close menus","desc":"Closing a shell menu, including Escape."},
+            {"key":"soundLaunch","label":"Launch apps","desc":"When launching an application from the inventory or hotbar."},
+            {"key":"soundEquip","label":"Equip items","desc":"When pinning or clearing a hotbar slot."},
+            {"key":"soundWorld","label":"Switch worlds","desc":"When selecting a workspace button."},
+            {"key":"soundEmoji","label":"Emoji and GIF selection","desc":"When selecting an emoji or GIF."},
+            {"key":"soundVolumeFeedback","label":"Volume changes","desc":"A quiet tick after a volume change."},
+            {"key":"soundBrightness","label":"Brightness changes","desc":"A soft tick when display brightness changes."},
+            {"key":"soundSuccess","label":"Saved / copied","desc":"When notes, clipboard or wallpaper actions succeed."},
+            {"key":"soundCapture","label":"Screenshot","desc":"When requesting a screenshot from the Game Menu."}
+        ]}
     ]
     component Pixel: Text {
         font.family: fontLoader.status === FontLoader.Ready ? fontLoader.name : "monospace"
@@ -68,7 +87,7 @@ Scope {
         Rectangle { x: 3; y: 3; width: parent.width-6; height: 2; color: "#969696" }
         Rectangle { x: 3; y: parent.height-5; width: parent.width-6; height: 2; color: "#282828" }
         Pixel { anchors.fill: parent; anchors.margins: 7; text: b.label; verticalAlignment: Text.AlignVCenter; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; fontSizeMode: Text.Fit; minimumPixelSize: 10; style: Text.Outline; styleColor: "#292929" }
-        MouseArea { id: mouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: b.clicked() }
+        MouseArea { id: mouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { if (b.enabled) { MinecraftSoundHub.play("click"); b.clicked() } } }
     }
     PanelWindow {
         id: panel
@@ -130,6 +149,12 @@ Scope {
                             ColumnLayout {
                                 id: controls
                                 width: flick.width - 12; spacing: 7
+                                RowLayout {
+                                    visible: settings.pages[settings.page].title === "Sound Effects"
+                                    Layout.fillWidth: true
+                                    BlockButton { label: "Mute All"; selected: settings.options.soundMuted; Layout.fillWidth: true; onClicked: settings.options.soundMuted = true }
+                                    BlockButton { label: "Unmute All"; selected: !settings.options.soundMuted; Layout.fillWidth: true; onClicked: settings.options.soundMuted = false }
+                                }
                                 Repeater {
                                     model: settings.pages[settings.page].controls
                                     delegate: Rectangle {
@@ -149,6 +174,12 @@ Scope {
                                                     visible: entry.isToggle; Layout.preferredWidth: 76; Layout.preferredHeight: 30
                                                     label: settings.options[entry.opt.key] ? "ON" : "OFF"; selected: !!settings.options[entry.opt.key]
                                                     onClicked: settings.options[entry.opt.key] = !settings.options[entry.opt.key]
+                                                }
+                                                BlockButton {
+                                                    visible: settings.pages[settings.page].title === "Sound Effects" && entry.isToggle && entry.opt.key !== "soundMuted"
+                                                    Layout.preferredWidth: 75; Layout.preferredHeight: 30
+                                                    label: "Test"; enabled: !settings.options.soundMuted && !!settings.options[entry.opt.key]
+                                                    onClicked: { let event = Object.keys(MinecraftSoundHub.keys).find(k => MinecraftSoundHub.keys[k] === entry.opt.key); if (event) MinecraftSoundHub.play(event) }
                                                 }
                                                 Pixel { visible: !entry.isToggle; text: String(settings.options[entry.opt.key]) + (entry.opt.unit || ""); color: "#a6d575" }
                                             }

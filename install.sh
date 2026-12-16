@@ -33,6 +33,12 @@ case $family in
  *) need python3 ''; need fc-match ''; need nmcli ''; need bluetoothctl ''; need wpctl ''; need pactl ''; need notify-send '';;
 esac
 for cmd in brightnessctl playerctl grim slurp swaybg zenity foot; do need "$cmd" "$cmd"; done
+case $family in
+ arch) need paplay libpulse;;
+ fedora|apt) need paplay pulseaudio-utils;;
+ suse) need paplay pulseaudio-utils;;
+ *) need paplay '';;
+esac
 need wl-copy wl-clipboard
 need wtype wtype
 if ! command -v qs >/dev/null && ! command -v quickshell >/dev/null; then missing+=(quickshell); packages+=(quickshell); fi

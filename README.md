@@ -46,6 +46,10 @@ The desktop wallpaper was **made by AI (OpenAI image generation)**. The username
 
 ## Features
 
+- Global Light / Classic and Dark appearance, applied live across shell panels, menus and desktop widgets. Choose Options → Appearance; the selection is saved automatically. Classic is the default.
+
+- Automatically restores the saved wallpaper on shell startup, including after logging in or rebooting. Select a wallpaper once in Tools → Wallpaper.
+
 - Dedicated Minecraft-style power menu from the bottom-left Power button and top Game Menu. Lock, sleep, logout, restart and shutdown with confirmation for session-ending actions and sleep. No sudo or forced power actions.
 
 - Configurable Minecraft-style sound effects (Options → Sound Effects): notification chimes, AC connect/disconnect, low battery, UI clicks, menu open/close, app launch, hotbar equip, workspace buttons, emoji/GIF selection, volume/brightness, successful utility actions and Game Menu screenshots. Master volume, Mute All / Unmute All and individual toggles. Original generated audio is bundled; optional local game audio overrides are not redistributed. Requires `paplay` (PulseAudio-compatible PipeWire works).

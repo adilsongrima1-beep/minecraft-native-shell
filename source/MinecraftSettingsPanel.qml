@@ -1,3 +1,4 @@
+// MINECRAFT GLOBAL THEME V1
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -70,11 +71,12 @@ Scope {
             {"key":"soundBrightness","label":"Brightness changes","desc":"A soft tick when display brightness changes."},
             {"key":"soundSuccess","label":"Saved / copied","desc":"When notes, clipboard or wallpaper actions succeed."},
             {"key":"soundCapture","label":"Screenshot","desc":"When requesting a screenshot from the Game Menu."}
-        ]}
+        ]},
+        {title:"Appearance",subtitle:"Choose a single theme for the entire Minecraft Shell",controls:[]}
     ]
     component Pixel: Text {
         font.family: fontLoader.status === FontLoader.Ready ? fontLoader.name : "monospace"
-        font.pixelSize: 14; color: "#e5e5e5"; textFormat: Text.PlainText
+        font.pixelSize: 14; color: MinecraftTheme.text; textFormat: Text.PlainText
     }
     component BlockButton: Rectangle {
         id: b
@@ -82,11 +84,11 @@ Scope {
         property bool selected: false
         signal clicked()
         implicitHeight: 38; implicitWidth: 105
-        color: selected ? "#596d3f" : mouse.containsMouse ? "#696b70" : "#535353"
+        color: selected ? MinecraftTheme.selected : mouse.containsMouse ? MinecraftTheme.hover : MinecraftTheme.button
         border.color: selected ? "#a4d16a" : "#171717"; border.width: 2
-        Rectangle { x: 3; y: 3; width: parent.width-6; height: 2; color: "#969696" }
-        Rectangle { x: 3; y: parent.height-5; width: parent.width-6; height: 2; color: "#282828" }
-        Pixel { anchors.fill: parent; anchors.margins: 7; text: b.label; verticalAlignment: Text.AlignVCenter; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; fontSizeMode: Text.Fit; minimumPixelSize: 10; style: Text.Outline; styleColor: "#292929" }
+        Rectangle { x: 3; y: 3; width: parent.width-6; height: 2; color: MinecraftTheme.buttonRim }
+        Rectangle { x: 3; y: parent.height-5; width: parent.width-6; height: 2; color: MinecraftTheme.buttonShadow }
+        Pixel { anchors.fill: parent; anchors.margins: 7; text: b.label; color: MinecraftTheme.buttonText; verticalAlignment: Text.AlignVCenter; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; fontSizeMode: Text.Fit; minimumPixelSize: 10; style: Text.Outline; styleColor: "#292929" }
         MouseArea { id: mouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { if (b.enabled) { MinecraftSoundHub.play("click"); b.clicked() } } }
     }
     PanelWindow {
@@ -101,16 +103,16 @@ Scope {
         WlrLayershell.keyboardFocus: settings.opened ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         color: "transparent"
         Rectangle {
-            anchors.fill: parent; color: "#171717"; border.color: "#969696"; border.width: 3
-            Rectangle { anchors.fill: parent; anchors.margins: 5; color: "#292929"; border.color: "#090909"; border.width: 2 }
+            anchors.fill: parent; color: MinecraftTheme.outer; border.color: MinecraftTheme.edge; border.width: 3
+            Rectangle { anchors.fill: parent; anchors.margins: 5; color: MinecraftTheme.panel; border.color: MinecraftTheme.edge; border.width: 2 }
             ColumnLayout {
                 anchors.fill: parent; anchors.margins: 17; spacing: 10
                 RowLayout {
                     Layout.fillWidth: true
                     ColumnLayout {
                         Layout.fillWidth: true; spacing: 3
-                        Pixel { text: "Options"; font.pixelSize: 27; color: "#ffffff" }
-                        Pixel { text: "Minecraft Shell  /  Settings"; color: "#a8a8a8"; font.pixelSize: 12 }
+                        Pixel { text: "Options"; font.pixelSize: 27; color: MinecraftTheme.heading }
+                        Pixel { text: "Minecraft Shell  /  Settings"; color: MinecraftTheme.muted; font.pixelSize: 12 }
                     }
                     BlockButton { label: "Done"; onClicked: settings.closeRequested() }
                 }
@@ -128,13 +130,13 @@ Scope {
                             }
                         }
                         Item { Layout.fillHeight: true }
-                        Pixel { text: "Changes save automatically"; Layout.fillWidth: true; wrapMode: Text.WordWrap; font.pixelSize: 11; color: "#a0a0a0" }
+                        Pixel { text: "Changes save automatically"; Layout.fillWidth: true; wrapMode: Text.WordWrap; font.pixelSize: 11; color: MinecraftTheme.muted }
                     }
                     Rectangle { Layout.fillHeight: true; width: 2; color: "#555555" }
                     ColumnLayout {
                         Layout.fillWidth: true; Layout.fillHeight: true; spacing: 8
-                        Pixel { Layout.fillWidth: true; text: settings.pages[settings.page].title; font.pixelSize: 22; color: "#ffff55" }
-                        Pixel { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: settings.pages[settings.page].subtitle; color: "#b3b3b3"; font.pixelSize: 12 }
+                        Pixel { Layout.fillWidth: true; text: settings.pages[settings.page].title; font.pixelSize: 22; color: MinecraftTheme.heading }
+                        Pixel { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: settings.pages[settings.page].subtitle; color: MinecraftTheme.muted; font.pixelSize: 12 }
                         MinecraftDisplaySettings {
                             visible: settings.page === 6
                             activePage: visible && settings.opened
@@ -149,6 +151,17 @@ Scope {
                             ColumnLayout {
                                 id: controls
                                 width: flick.width - 12; spacing: 7
+                                ColumnLayout {
+                                    visible: settings.pages[settings.page].title === "Appearance"
+                                    Layout.fillWidth: true; spacing: 10
+                                    Pixel { Layout.fillWidth: true; text: "Global shell theme"; font.pixelSize: 17; color: MinecraftTheme.heading }
+                                    RowLayout {
+                                        Layout.fillWidth: true
+                                        BlockButton { label: "Light / Classic"; selected: !settings.options.darkTheme; Layout.fillWidth: true; onClicked: settings.options.darkTheme = false }
+                                        BlockButton { label: "Dark"; selected: settings.options.darkTheme; Layout.fillWidth: true; onClicked: settings.options.darkTheme = true }
+                                    }
+                                    Pixel { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: "Applies immediately to shell menus, widgets and notifications. Your theme is saved automatically."; color: MinecraftTheme.muted }
+                                }
                                 RowLayout {
                                     visible: settings.pages[settings.page].title === "Sound Effects"
                                     Layout.fillWidth: true
@@ -163,7 +176,7 @@ Scope {
                                         property var opt: modelData
                                         readonly property bool isToggle: opt.min === undefined
                                         Layout.fillWidth: true; implicitHeight: contents.implicitHeight + 20
-                                        color: "#383838"; border.color: "#171717"; border.width: 2
+                                        color: MinecraftTheme.card; border.color: "#171717"; border.width: 2
                                         ColumnLayout {
                                             id: contents
                                             anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top; anchors.margins: 10; spacing: 5
@@ -181,9 +194,9 @@ Scope {
                                                     label: "Test"; enabled: !settings.options.soundMuted && !!settings.options[entry.opt.key]
                                                     onClicked: { let event = Object.keys(MinecraftSoundHub.keys).find(k => MinecraftSoundHub.keys[k] === entry.opt.key); if (event) MinecraftSoundHub.play(event) }
                                                 }
-                                                Pixel { visible: !entry.isToggle; text: String(settings.options[entry.opt.key]) + (entry.opt.unit || ""); color: "#a6d575" }
+                                                Pixel { visible: !entry.isToggle; text: String(settings.options[entry.opt.key]) + (entry.opt.unit || ""); color: MinecraftTheme.accent }
                                             }
-                                            Pixel { visible: !!entry.opt.desc; Layout.fillWidth: true; text: entry.opt.desc || ""; wrapMode: Text.WordWrap; font.pixelSize: 11; color: "#b3b3b3" }
+                                            Pixel { visible: !!entry.opt.desc; Layout.fillWidth: true; text: entry.opt.desc || ""; wrapMode: Text.WordWrap; font.pixelSize: 11; color: MinecraftTheme.muted }
                                             Item {
                                                 id: settingSlider
                                                 visible: !entry.isToggle; Layout.fillWidth: true; Layout.preferredHeight: 34
@@ -211,7 +224,7 @@ Scope {
                                 }
                                 ColumnLayout {
                                     visible: settings.page === 4; Layout.fillWidth: true
-                                    Pixel { text: "Inventory material"; color: "#ffff55" }
+                                    Pixel { text: "Inventory material (Light theme)"; color: MinecraftTheme.heading }
                                     RowLayout {
                                         Layout.fillWidth: true
                                         Repeater {
@@ -225,7 +238,7 @@ Scope {
                                 BlockButton { visible: settings.page === 3; Layout.fillWidth: true; label: "Preview volume popup"; onClicked: Quickshell.execDetached(["qs","-p",Quickshell.env("HOME")+"/.config/quickshell/minecraft-native/shell.qml","ipc","call","minecraft-osd","previewVolume"]) }
                                 ColumnLayout {
                                     visible: settings.page === 7; Layout.fillWidth: true; spacing: 9
-                                    Pixel { Layout.fillWidth: true; text: "Device managers"; font.pixelSize: 17; color: "#ffff55" }
+                                    Pixel { Layout.fillWidth: true; text: "Device managers"; font.pixelSize: 17; color: MinecraftTheme.heading }
                                     Repeater {
                                         model: [{label:"Sound devices, per-app volume and microphones",cmd:"pavucontrol"},{label:"Wi-Fi, Ethernet and VPN profiles",cmd:"nm-connection-editor"},{label:"Bluetooth pairing and devices",cmd:"blueman-manager"},{label:"Power profiles (terminal)",cmd:"powerprofilesctl"}]
                                         delegate: BlockButton {
@@ -238,17 +251,17 @@ Scope {
                                             }
                                         }
                                     }
-                                    Pixel { Layout.fillWidth: true; text: "Audio and brightness quick controls are also available at the left edge of the desktop. Device managers must be installed separately."; wrapMode: Text.WordWrap; color: "#b3b3b3" }
+                                    Pixel { Layout.fillWidth: true; text: "Audio and brightness quick controls are also available at the left edge of the desktop. Device managers must be installed separately."; wrapMode: Text.WordWrap; color: MinecraftTheme.muted }
                                 }
                                 ColumnLayout {
                                     visible: settings.page === 5; Layout.fillWidth: true; spacing: 7
                                     Pixel { Layout.fillWidth: true; text: "Minecraft Shell  •  Native Quickshell"; wrapMode: Text.WordWrap; font.pixelSize: 16 }
-                                    Pixel { Layout.fillWidth: true; text: "Super opens the inventory. Super+L locks the desktop."; wrapMode: Text.WordWrap; color: "#bdbdbd"; font.pixelSize: 12 }
+                                    Pixel { Layout.fillWidth: true; text: "Super opens the inventory. Super+L locks the desktop."; wrapMode: Text.WordWrap; color: MinecraftTheme.muted; font.pixelSize: 12 }
                                     BlockButton { Layout.fillWidth: true; label: "Open shell configuration folder"; onClicked: { settings.closeRequested(); Quickshell.execDetached(["xdg-open",Quickshell.env("HOME")+"/.config/quickshell/minecraft-native"]) } }
                                     BlockButton { Layout.fillWidth: true; label: "Audio device settings"; onClicked: { settings.closeRequested(); Quickshell.execDetached(["pavucontrol"]) } }
                                     BlockButton { Layout.fillWidth: true; label: "Network and VPN settings"; onClicked: { settings.closeRequested(); Quickshell.execDetached(["nm-connection-editor"]) } }
                                     BlockButton { Layout.fillWidth: true; label: "Bluetooth manager"; onClicked: { settings.closeRequested(); Quickshell.execDetached(["blueman-manager"]) } }
-                                    Pixel { Layout.fillWidth: true; text: "Reset only shell appearance and behavior. Your pinned apps, wallpaper and notification history are kept."; wrapMode: Text.WordWrap; font.pixelSize: 12; color: "#bdbdbd" }
+                                    Pixel { Layout.fillWidth: true; text: "Reset only shell appearance and behavior. Your pinned apps, wallpaper and notification history are kept."; wrapMode: Text.WordWrap; font.pixelSize: 12; color: MinecraftTheme.muted }
                                     BlockButton { Layout.fillWidth: true; label: settings.confirming ? "Confirm reset to defaults" : "Reset shell preferences"; onClicked: { if (settings.confirming) { settings.resetRequested(); settings.confirming=false } else settings.confirming=true } }
                                 }
                             }

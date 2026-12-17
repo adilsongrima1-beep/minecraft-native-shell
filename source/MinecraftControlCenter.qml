@@ -1,3 +1,4 @@
+// MINECRAFT GLOBAL THEME V1
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -72,7 +73,7 @@ Scope {
     Timer { interval: 3000; repeat: true; running: cc.opened; onTriggered: cc.refresh() }
     Timer { id: hideTimer; interval: cc.options.controlDelay; onTriggered: if (!pointer.hovered && !cc.adjustingLevel) cc.opened = false }
     component PixelText: Text {
-        font.family: pixel.name; font.pixelSize: 13; color: "#353535"; textFormat: Text.PlainText
+        font.family: pixel.name; font.pixelSize: 13; color: MinecraftTheme.text; textFormat: Text.PlainText
     }
     component MCButton: Rectangle {
         id: button
@@ -80,12 +81,12 @@ Scope {
         property bool selected: false
         signal clicked()
         implicitHeight: 34; implicitWidth: 75
-        color: selected ? "#9ba87c" : bh.hovered ? "#9999bb" : "#858585"
+        color: selected ? MinecraftTheme.selected : bh.hovered ? MinecraftTheme.hover : MinecraftTheme.button
         border.width: 2; border.color: "#171717"
-        Rectangle { x: 2; y: 2; width: parent.width-4; height: 2; color: "#dedede" }
-        Rectangle { x: 2; y: 2; width: 2; height: parent.height-4; color: "#dedede" }
-        Rectangle { x: 2; y: parent.height-4; width: parent.width-4; height: 2; color: "#454545" }
-        Rectangle { x: parent.width-4; y: 2; width: 2; height: parent.height-4; color: "#454545" }
+        Rectangle { x: 2; y: 2; width: parent.width-4; height: 2; color: MinecraftTheme.buttonRim }
+        Rectangle { x: 2; y: 2; width: 2; height: parent.height-4; color: MinecraftTheme.buttonRim }
+        Rectangle { x: 2; y: parent.height-4; width: parent.width-4; height: 2; color: MinecraftTheme.buttonShadow }
+        Rectangle { x: parent.width-4; y: 2; width: 2; height: parent.height-4; color: MinecraftTheme.buttonShadow }
         PixelText { anchors.fill: parent; anchors.margins: 5; text: button.label; color: "white"; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; font.pixelSize: 13; fontSizeMode: Text.Fit; minimumPixelSize: 9; elide: Text.ElideRight; style: Text.Outline; styleColor: "#414141" }
         HoverHandler { id: bh; blocking: false; cursorShape: Qt.PointingHandCursor }
         TapHandler { onTapped: { MinecraftSoundHub.play("click"); button.clicked() } }
@@ -180,11 +181,11 @@ Scope {
             }
             Rectangle {
                 visible: cc.opened; width: 336; height: panel.height
-                color: "#c6c6c6"; border.width: 3; border.color: "#202020"
-                Rectangle { x: 4; y: 4; width: parent.width-8; height: 3; color: "#ffffff" }
-                Rectangle { x: 4; y: 4; width: 3; height: parent.height-8; color: "#ffffff" }
-                Rectangle { x: parent.width-7; y: 4; width: 3; height: parent.height-8; color: "#555555" }
-                Rectangle { x: 4; y: parent.height-7; width: parent.width-8; height: 3; color: "#555555" }
+                color: MinecraftTheme.panel; border.width: 3; border.color: "#202020"
+                Rectangle { x: 4; y: 4; width: parent.width-8; height: 3; color: MinecraftTheme.highlight }
+                Rectangle { x: 4; y: 4; width: 3; height: parent.height-8; color: MinecraftTheme.highlight }
+                Rectangle { x: parent.width-7; y: 4; width: 3; height: parent.height-8; color: MinecraftTheme.shadow }
+                Rectangle { x: 4; y: parent.height-7; width: parent.width-8; height: 3; color: MinecraftTheme.shadow }
                 ColumnLayout {
                     anchors.fill: parent; anchors.margins: 12; spacing: 7
                     PixelText { text: "Options"; font.pixelSize: 23; Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter }
@@ -259,12 +260,12 @@ Scope {
                                 Repeater {
                                     model: cc.notificationHistory
                                     Rectangle {
-                                        required property var modelData; Layout.fillWidth: true; implicitHeight: msg.implicitHeight+16; color: "#252525"; border.color: "#80745d"; border.width: 2
+                                        required property var modelData; Layout.fillWidth: true; implicitHeight: msg.implicitHeight+16; color: MinecraftTheme.card; border.color: "#80745d"; border.width: 2
                                         ColumnLayout {
                                             id: msg; anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top; anchors.margins: 8; spacing: 4
-                                            PixelText { Layout.fillWidth: true; color: "#ffff55"; text: modelData.app + "  " + modelData.time; elide: Text.ElideRight }
-                                            PixelText { Layout.fillWidth: true; color: "white"; text: modelData.title; wrapMode: Text.WrapAnywhere }
-                                            PixelText { Layout.fillWidth: true; color: "#bbbbbb"; text: modelData.body; wrapMode: Text.WrapAnywhere; font.pixelSize: 12; visible: text.length>0 }
+                                            PixelText { Layout.fillWidth: true; color: MinecraftTheme.heading; text: modelData.app + "  " + modelData.time; elide: Text.ElideRight }
+                                            PixelText { Layout.fillWidth: true; color: MinecraftTheme.text; text: modelData.title; wrapMode: Text.WrapAnywhere }
+                                            PixelText { Layout.fillWidth: true; color: MinecraftTheme.muted; text: modelData.body; wrapMode: Text.WrapAnywhere; font.pixelSize: 12; visible: text.length>0 }
                                         }
                                     }
                                 }

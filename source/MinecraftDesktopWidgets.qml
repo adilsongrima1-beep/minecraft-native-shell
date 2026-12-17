@@ -1,3 +1,4 @@
+// MINECRAFT GLOBAL THEME V1
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -24,7 +25,7 @@ Scope {
     }
     component PixelText: Text {
         font.family: mcFont.status === FontLoader.Ready ? mcFont.name : "monospace"
-        color: "#ffffff"; style: Text.Outline; styleColor: "#252525"
+        color: "#ffffff"; style: color === MinecraftTheme.text || color === MinecraftTheme.heading || color === MinecraftTheme.muted ? Text.Normal : Text.Outline; styleColor: "#252525"
         renderType: Text.QtRendering
     }
     component StatBar: Item {
@@ -33,8 +34,8 @@ Scope {
         property int amount: -1
         property color fillColor: "#79b83e"
         height: 34
-        PixelText { x: 0; y: 0; text: meter.label; font.pixelSize: 13; color: "#e4e4e4" }
-        PixelText { anchors.right: parent.right; y: 0; text: meter.amount < 0 ? "--" : meter.amount + "%"; font.pixelSize: 13 }
+        PixelText { x: 0; y: 0; text: meter.label; font.pixelSize: 13; color: MinecraftTheme.text }
+        PixelText { anchors.right: parent.right; y: 0; text: meter.amount < 0 ? "--" : meter.amount + "%"; font.pixelSize: 13; color: MinecraftTheme.text }
         Rectangle {
             x: 0; y: 20; width: parent.width; height: 11; color: "#252525"; border.color: "#111111"; border.width: 1
             Row {
@@ -84,17 +85,17 @@ Scope {
                     }
                     Rectangle {
                         visible: widgets.options.desktopStats; width: parent.width; height: 142
-                        color: "#bd262626"; border.color: "#151515"; border.width: 2
-                        Rectangle { x: 3; y: 3; width: parent.width-6; height: 2; color: "#808080" }
-                        Rectangle { x: 3; y: 3; width: 2; height: parent.height-6; color: "#808080" }
+                        color: MinecraftTheme.panel; border.color: "#151515"; border.width: 2
+                        Rectangle { x: 3; y: 3; width: parent.width-6; height: 2; color: MinecraftTheme.highlight }
+                        Rectangle { x: 3; y: 3; width: 2; height: parent.height-6; color: MinecraftTheme.highlight }
                         Rectangle { x: 3; y: parent.height-5; width: parent.width-6; height: 2; color: "#111111" }
                         Rectangle { x: parent.width-5; y: 3; width: 2; height: parent.height-6; color: "#111111" }
                         Column {
                             anchors.fill: parent; anchors.margins: 12; spacing: 4
-                            PixelText { text: "World status"; font.pixelSize: 16; color: "#ffff55" }
+                            PixelText { text: "World status"; font.pixelSize: 16; color: MinecraftTheme.heading }
                             StatBar { width: parent.width; label: "Memory used"; amount: widgets.stats.ram; fillColor: "#83c34c" }
                             StatBar { width: parent.width; label: "Storage used"; amount: widgets.stats.disk; fillColor: "#d8b15a" }
-                            PixelText { text: "Uptime: " + widgets.stats.uptime; font.pixelSize: 12; color: "#d5d5d5" }
+                            PixelText { text: "Uptime: " + widgets.stats.uptime; font.pixelSize: 12; color: MinecraftTheme.muted }
                         }
                     }
                 }

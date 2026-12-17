@@ -1,3 +1,4 @@
+// MINECRAFT GLOBAL THEME V1
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -22,12 +23,12 @@ Scope {
         property string label: ""
         property bool selected: false
         signal clicked()
-        color: selected ? "#596d3f" : pointer.containsMouse ? "#9696ae" : "#626262"
+        color: selected ? MinecraftTheme.selected : pointer.containsMouse ? MinecraftTheme.hover : MinecraftTheme.button
         border.color: selected ? "#c2e78f" : "#171717"; border.width: 2
-        Rectangle { x: 2; y: 2; width: parent.width-4; height: 2; color: "#bcbcbc" }
-        Rectangle { x: 2; y: 2; width: 2; height: parent.height-4; color: "#bcbcbc" }
-        Rectangle { x: 2; y: parent.height-4; width: parent.width-4; height: 2; color: "#353535" }
-        Rectangle { x: parent.width-4; y: 2; width: 2; height: parent.height-4; color: "#353535" }
+        Rectangle { x: 2; y: 2; width: parent.width-4; height: 2; color: MinecraftTheme.buttonRim }
+        Rectangle { x: 2; y: 2; width: 2; height: parent.height-4; color: MinecraftTheme.buttonRim }
+        Rectangle { x: 2; y: parent.height-4; width: parent.width-4; height: 2; color: MinecraftTheme.buttonShadow }
+        Rectangle { x: parent.width-4; y: 2; width: 2; height: parent.height-4; color: MinecraftTheme.buttonShadow }
         Pixel { anchors.fill: parent; anchors.margins: 4; text: stone.label; font.pixelSize: 13; fontSizeMode: Text.Fit; minimumPixelSize: 9 }
         MouseArea { id: pointer; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { MinecraftSoundHub.play("click"); stone.clicked() } }
     }
@@ -125,11 +126,11 @@ Scope {
                 mask: Region { width: 0; height: 0 }
                 color: "transparent"
                 Rectangle {
-                    anchors.fill: parent; color: "#c4282828"; border.color: "#171717"; border.width: 2
-                    Rectangle { x: 2; y: 2; width: parent.width-4; height: 2; color: "#919191" }
-                    Rectangle { x: 2; y: 2; width: 2; height: parent.height-4; color: "#919191" }
-                    Pixel { x: 7; y: 4; width: parent.width-14; height: 29; font.pixelSize: 24; fontSizeMode: Text.Fit; minimumPixelSize: 14; text: Qt.formatTime(timeSource.date, ui.options.clock24h ? "HH:mm" : "h:mm AP") }
-                    Pixel { x: 7; y: 32; width: parent.width-14; height: 20; font.pixelSize: 12; color: "#dddddd"; text: Qt.formatDate(timeSource.date, "ddd, d MMM") }
+                    anchors.fill: parent; color: MinecraftTheme.panel; border.color: "#171717"; border.width: 2
+                    Rectangle { x: 2; y: 2; width: parent.width-4; height: 2; color: MinecraftTheme.highlight }
+                    Rectangle { x: 2; y: 2; width: 2; height: parent.height-4; color: MinecraftTheme.highlight }
+                    Pixel { x: 7; y: 4; width: parent.width-14; height: 29; font.pixelSize: 24; fontSizeMode: Text.Fit; minimumPixelSize: 14; color: MinecraftTheme.text; style: Text.Normal; text: Qt.formatTime(timeSource.date, ui.options.clock24h ? "HH:mm" : "h:mm AP") }
+                    Pixel { x: 7; y: 32; width: parent.width-14; height: 20; font.pixelSize: 12; color: MinecraftTheme.muted; style: Text.Normal; text: Qt.formatDate(timeSource.date, "ddd, d MMM") }
                 }
             }
         }

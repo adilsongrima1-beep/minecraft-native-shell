@@ -1,3 +1,4 @@
+// MINECRAFT GLOBAL THEME V1
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -116,7 +117,7 @@ Scope {
     FontLoader { id: mcFont; source: Qt.resolvedUrl("assets/font/Minecraft.otf") }
     component Pixel: Text {
         font.family: mcFont.status === FontLoader.Ready ? mcFont.name : "monospace"
-        font.pixelSize: 13; color: "#eeeeee"; textFormat: Text.PlainText
+        font.pixelSize: 13; color: MinecraftTheme.text; textFormat: Text.PlainText
     }
     component Block: Rectangle {
         id: b
@@ -124,11 +125,11 @@ Scope {
         property bool chosen: false
         signal clicked()
         implicitHeight: 34; implicitWidth: 85
-        color: chosen ? "#596d3f" : mouse.containsMouse ? "#727272" : "#505050"
+        color: chosen ? MinecraftTheme.selected : mouse.containsMouse ? MinecraftTheme.hover : MinecraftTheme.button
         border.width: 2; border.color: chosen ? "#9ac65c" : "#161616"
-        Rectangle { x: 3; y: 3; width: parent.width-6; height: 2; color: "#a2a2a2" }
-        Rectangle { x: 3; y: parent.height-5; width: parent.width-6; height: 2; color: "#242424" }
-        Pixel { anchors.fill: parent; anchors.margins: 6; text: b.label; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; fontSizeMode: Text.Fit; minimumPixelSize: 9 }
+        Rectangle { x: 3; y: 3; width: parent.width-6; height: 2; color: MinecraftTheme.buttonRim }
+        Rectangle { x: 3; y: parent.height-5; width: parent.width-6; height: 2; color: MinecraftTheme.buttonShadow }
+        Pixel { anchors.fill: parent; anchors.margins: 6; text: b.label; color: MinecraftTheme.buttonText; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; fontSizeMode: Text.Fit; minimumPixelSize: 9 }
         MouseArea { id: mouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { MinecraftSoundHub.play("click"); b.clicked() } }
     }
     PanelWindow {
@@ -145,12 +146,12 @@ Scope {
         WlrLayershell.keyboardFocus: picker.opened && picker.searchFocus ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         color: "transparent"
         Rectangle {
-            anchors.fill: parent; color: "#252525"; border.width: 3; border.color: "#a5a5a5"
+            anchors.fill: parent; color: MinecraftTheme.panel; border.width: 3; border.color: MinecraftTheme.edge
             ColumnLayout {
                 anchors.fill: parent; anchors.margins: 12; spacing: 7
                 RowLayout {
                     Layout.fillWidth: true
-                    Pixel { text: "Emoji & GIF Inventory"; font.pixelSize: 19; color: "#ffff55"; Layout.fillWidth: true }
+                    Pixel { text: "Emoji & GIF Inventory"; font.pixelSize: 19; color: MinecraftTheme.heading; Layout.fillWidth: true }
                     Block { label: "X"; Layout.preferredWidth: 34; onClicked: picker.close() }
                 }
                 RowLayout {
@@ -165,8 +166,8 @@ Scope {
                         Layout.fillWidth: true
                         placeholderText: picker.tab === 0 ? "Search emojis..." : "Search GIFs..."
                         text: picker.tab === 0 ? picker.emojiQuery : picker.gifQuery
-                        color: "white"; placeholderTextColor: "#b2b2b2"; font.pixelSize: 14
-                        background: Rectangle { color: "#161616"; border.color: "#777777"; border.width: 2 }
+                        color: MinecraftTheme.text; placeholderTextColor: MinecraftTheme.muted; font.pixelSize: 14
+                        background: Rectangle { color: MinecraftTheme.field; border.color: "#777777"; border.width: 2 }
                         TapHandler { onTapped: picker.focusSearch() }
                         onTextEdited: { if (picker.tab === 0) picker.emojiQuery = text; else picker.gifQuery = text; }
                         onAccepted: { if (picker.tab === 1) picker.searchGifs(); else if (picker.filtered.length) picker.copy(picker.filtered[0].char); }
@@ -188,7 +189,7 @@ Scope {
                     ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
                     delegate: Rectangle {
                         required property var modelData
-                        width: 44; height: 45; color: em.containsMouse ? "#66794a" : "#414141"; border.color: "#1b1b1b"; border.width: 1
+                        width: 44; height: 45; color: em.containsMouse ? "#66794a" : MinecraftTheme.card; border.color: "#1b1b1b"; border.width: 1
                         Text { anchors.centerIn: parent; text: modelData.char; font.pixelSize: 27 }
                         MouseArea { id: em; anchors.fill: parent; hoverEnabled: true; onClicked: picker.copy(modelData.char) }
                         ToolTip.visible: em.containsMouse; ToolTip.text: modelData.name; ToolTip.delay: 500
@@ -200,18 +201,18 @@ Scope {
                     ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
                     delegate: Rectangle {
                         required property var modelData
-                        width: GridView.view.cellWidth - 4; height: 106; color: "#393939"; border.color: "#666666"
+                        width: GridView.view.cellWidth - 4; height: 106; color: MinecraftTheme.card; border.color: "#666666"
                         Image { anchors.fill: parent; anchors.margins: 3; source: modelData.preview; fillMode: Image.PreserveAspectFit; asynchronous: true; cache: false; visible: !gm.containsMouse || anim.status !== AnimatedImage.Ready }
                         AnimatedImage { id: anim; anchors.fill: parent; anchors.margins: 3; source: gm.containsMouse ? modelData.animation : ""; fillMode: Image.PreserveAspectFit; playing: gm.containsMouse; cache: false; visible: gm.containsMouse && status === AnimatedImage.Ready }
                         MouseArea { id: gm; anchors.fill: parent; hoverEnabled: true; onClicked: picker.copy(modelData.link) }
                         ToolTip.visible: gm.containsMouse; ToolTip.text: modelData.title + (modelData.creator ? " by " + modelData.creator : ""); ToolTip.delay: 500
                     }
                 }
-                Pixel { Layout.fillWidth: true; wrapMode: Text.WordWrap; font.pixelSize: 11; text: picker.tab === 0 ? (picker.insertionStatus || "Click emojis to insert them. Win + . closes the picker.") : (picker.insertionStatus ? picker.status + "  |  " + picker.insertionStatus : picker.status); color: "#c2c2c2" }
+                Pixel { Layout.fillWidth: true; wrapMode: Text.WordWrap; font.pixelSize: 11; text: picker.tab === 0 ? (picker.insertionStatus || "Click emojis to insert them. Win + . closes the picker.") : (picker.insertionStatus ? picker.status + "  |  " + picker.insertionStatus : picker.status); color: MinecraftTheme.muted }
                 RowLayout {
                     visible: picker.tab === 1; Layout.fillWidth: true
                     Image { source: "file://" + Quickshell.env("HOME") + "/.config/minecraft-native/giphy-logo.png"; Layout.preferredWidth: 120; Layout.preferredHeight: 24; fillMode: Image.PreserveAspectFit; visible: status === Image.Ready }
-                    Pixel { text: "Powered by GIPHY"; color: "#c5c5c5"; Layout.fillWidth: true }
+                    Pixel { text: "Powered by GIPHY"; color: MinecraftTheme.muted; Layout.fillWidth: true }
                 }
             }
         }

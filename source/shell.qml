@@ -1,3 +1,4 @@
+// MINECRAFT GLOBAL THEME V1
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -8,6 +9,15 @@ import Quickshell.Wayland
 import Quickshell.Hyprland
 
 ShellRoot {
+    // AUTO RESTORE WALLPAPER
+    Timer {
+        interval: 1500
+        running: true
+        repeat: false
+        onTriggered: Quickshell.execDetached(["python3", Quickshell.env("HOME") + "/.config/quickshell/minecraft-native/essentials_backend.py", "wallpaper-restore"])
+    }
+
+    Binding { target: MinecraftTheme; property: "options"; value: mcOptions }
     property int escapeEpoch: 0
     function dismissAllShellUi() {
         inventoryOpen = false
@@ -75,6 +85,7 @@ ShellRoot {
     property var settingsScreen: focusedScreen
     Settings {
         id: mcOptions
+        property bool darkTheme: false
         fileName: Quickshell.env("HOME") + "/.config/quickshell/minecraft-native/options.ini"
         property bool soundMuted: false
         property int soundVolume: 35
@@ -132,7 +143,7 @@ ShellRoot {
         inventoryOpen = false;
         settingsOpen = true;
     }
-    function resetOptions() { mcOptions.soundMuted = false; mcOptions.soundVolume = 35; mcOptions.soundNotification = true; mcOptions.soundCharge = true; mcOptions.soundUnplug = true; mcOptions.soundLowBattery = true; mcOptions.soundClick = true; mcOptions.soundOpen = true; mcOptions.soundClose = true; mcOptions.soundLaunch = true; mcOptions.soundEquip = true; mcOptions.soundWorld = true; mcOptions.soundEmoji = true; mcOptions.soundVolumeFeedback = true; mcOptions.soundBrightness = true; mcOptions.soundSuccess = true; mcOptions.soundCapture = true; mcOptions.desktopRain = true; mcOptions.cursorThemeEnabled = true; mcOptions.cursorThemeSize = 24; mcOptions.systemTrayEnabled = true; mcOptions.hotbarEnabled = true; mcOptions.hudEnabled = true; mcOptions.hideHudWithWindows = true; mcOptions.showPlayer = true; mcOptions.showHudClock = true; mcOptions.showHearts = true; mcOptions.showHunger = true; mcOptions.dockGap = 7; mcOptions.widgetsEnabled = true; mcOptions.desktopClock = true; mcOptions.desktopDate = true; mcOptions.desktopStats = true; mcOptions.clock24h = true; mcOptions.clockSize = 55; mcOptions.widgetInset = 40; mcOptions.notificationsEnabled = true; mcOptions.toastSeconds = 7; mcOptions.toastGap = 0; mcOptions.toastWidth = 350; mcOptions.controlEnabled = true; mcOptions.controlDelay = 350; mcOptions.osdEnabled = true; mcOptions.volumeOsd = true; mcOptions.brightnessOsd = true; mcOptions.osdSeconds = 2; mcOptions.inventoryWidth = 690; mcOptions.inventoryHeight = 500; mcOptions.inventoryColor = "#c6c6c6"; mcOptions.showSettingsButton = true }
+    function resetOptions() { mcOptions.darkTheme = false; mcOptions.soundMuted = false; mcOptions.soundVolume = 35; mcOptions.soundNotification = true; mcOptions.soundCharge = true; mcOptions.soundUnplug = true; mcOptions.soundLowBattery = true; mcOptions.soundClick = true; mcOptions.soundOpen = true; mcOptions.soundClose = true; mcOptions.soundLaunch = true; mcOptions.soundEquip = true; mcOptions.soundWorld = true; mcOptions.soundEmoji = true; mcOptions.soundVolumeFeedback = true; mcOptions.soundBrightness = true; mcOptions.soundSuccess = true; mcOptions.soundCapture = true; mcOptions.desktopRain = true; mcOptions.cursorThemeEnabled = true; mcOptions.cursorThemeSize = 24; mcOptions.systemTrayEnabled = true; mcOptions.hotbarEnabled = true; mcOptions.hudEnabled = true; mcOptions.hideHudWithWindows = true; mcOptions.showPlayer = true; mcOptions.showHudClock = true; mcOptions.showHearts = true; mcOptions.showHunger = true; mcOptions.dockGap = 7; mcOptions.widgetsEnabled = true; mcOptions.desktopClock = true; mcOptions.desktopDate = true; mcOptions.desktopStats = true; mcOptions.clock24h = true; mcOptions.clockSize = 55; mcOptions.widgetInset = 40; mcOptions.notificationsEnabled = true; mcOptions.toastSeconds = 7; mcOptions.toastGap = 0; mcOptions.toastWidth = 350; mcOptions.controlEnabled = true; mcOptions.controlDelay = 350; mcOptions.osdEnabled = true; mcOptions.volumeOsd = true; mcOptions.brightnessOsd = true; mcOptions.osdSeconds = 2; mcOptions.inventoryWidth = 690; mcOptions.inventoryHeight = 500; mcOptions.inventoryColor = "#c6c6c6"; mcOptions.showSettingsButton = true }
     MinecraftSettingsPanel {
         targetScreen: root.settingsScreen || root.focusedScreen
         opened: root.settingsOpen
@@ -220,17 +231,17 @@ ShellRoot {
         property string label: ""
         property bool chosen: false
         signal clicked()
-        color: chosen ? "#9ba87c" : hover.containsMouse ? "#9c9cbe" : "#858585"
+        color: chosen ? MinecraftTheme.selected : hover.containsMouse ? MinecraftTheme.hover : MinecraftTheme.button
         border.width: 2; border.color: "#151515"
-        Rectangle { x: 2; y: 2; width: parent.width - 4; height: 2; color: "#dfdfdf" }
-        Rectangle { x: 2; y: 2; width: 2; height: parent.height - 4; color: "#dfdfdf" }
-        Rectangle { x: 2; y: parent.height - 4; width: parent.width - 4; height: 2; color: "#444444" }
-        Rectangle { x: parent.width - 4; y: 2; width: 2; height: parent.height - 4; color: "#444444" }
-        Text { anchors.centerIn: parent; width: parent.width - 10; height: parent.height - 6; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; fontSizeMode: Text.Fit; minimumPixelSize: 8; clip: true; text: b.label; color: "white"; font.family: mcFont.name; font.pixelSize: 13; style: Text.Outline; styleColor: "#444444" }
+        Rectangle { x: 2; y: 2; width: parent.width - 4; height: 2; color: MinecraftTheme.buttonRim }
+        Rectangle { x: 2; y: 2; width: 2; height: parent.height - 4; color: MinecraftTheme.buttonRim }
+        Rectangle { x: 2; y: parent.height - 4; width: parent.width - 4; height: 2; color: MinecraftTheme.buttonShadow }
+        Rectangle { x: parent.width - 4; y: 2; width: 2; height: parent.height - 4; color: MinecraftTheme.buttonShadow }
+        Text { anchors.centerIn: parent; width: parent.width - 10; height: parent.height - 6; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; fontSizeMode: Text.Fit; minimumPixelSize: 8; clip: true; text: b.label; color: "white"; font.family: mcFont.name; font.pixelSize: 13; style: Text.Outline; styleColor: MinecraftTheme.buttonShadow }
         MouseArea { id: hover; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { MinecraftSoundHub.play("click"); b.clicked() } }
     }
     component InventorySlot: Rectangle {
-        color: "#8b8b8b"; border.width: 1; border.color: "#a5a5a5"
+        color: MinecraftTheme.dark ? "#454545" : "#8b8b8b"; border.width: 1; border.color: "#a5a5a5"
         Rectangle { x: 0; y: 0; width: parent.width; height: 2; color: "#373737" }
         Rectangle { x: 0; y: 0; width: 2; height: parent.height; color: "#373737" }
         Rectangle { x: 2; y: parent.height - 2; width: parent.width - 2; height: 2; color: "#ffffff" }
@@ -327,16 +338,16 @@ ShellRoot {
         onVisibleChanged: if (visible) Qt.callLater(() => search.forceActiveFocus())
         Rectangle {
             id: frame
-            anchors.fill: parent; anchors.margins: 3; color: mcOptions.inventoryColor; radius: 5; border.color: "#161616"; border.width: 3
-            Rectangle { x: 5; y: 5; width: parent.width - 10; height: 3; color: "#ffffff" }
-            Rectangle { x: 5; y: 5; width: 3; height: parent.height - 10; color: "#ffffff" }
-            Rectangle { x: 5; y: parent.height - 8; width: parent.width - 10; height: 3; color: "#555555" }
-            Rectangle { x: parent.width - 8; y: 5; width: 3; height: parent.height - 10; color: "#555555" }
+            anchors.fill: parent; anchors.margins: 3; color: MinecraftTheme.dark ? MinecraftTheme.panel : mcOptions.inventoryColor; radius: 5; border.color: "#161616"; border.width: 3
+            Rectangle { x: 5; y: 5; width: parent.width - 10; height: 3; color: MinecraftTheme.highlight }
+            Rectangle { x: 5; y: 5; width: 3; height: parent.height - 10; color: MinecraftTheme.highlight }
+            Rectangle { x: 5; y: parent.height - 8; width: parent.width - 10; height: 3; color: MinecraftTheme.shadow }
+            Rectangle { x: parent.width - 8; y: 5; width: 3; height: parent.height - 10; color: MinecraftTheme.shadow }
             ColumnLayout {
                 anchors.fill: parent; anchors.margins: 18; spacing: 7
                 RowLayout {
                     Layout.fillWidth: true
-                    Text { text: root.editSlot < 0 ? "Creative Inventory" : "Choose app for slot " + (root.editSlot + 1); color: "#3e3e3e"; font.family: mcFont.name; font.pixelSize: 21; Layout.fillWidth: true }
+                    Text { text: root.editSlot < 0 ? "Creative Inventory" : "Choose app for slot " + (root.editSlot + 1); color: MinecraftTheme.heading; font.family: mcFont.name; font.pixelSize: 21; Layout.fillWidth: true }
                     PixelButton { visible: mcOptions.showSettingsButton; label: "Options"; Layout.preferredWidth: 90; Layout.preferredHeight: 28; onClicked: root.openSettings() }
                     PixelButton { label: "X"; Layout.preferredWidth: 32; Layout.preferredHeight: 28; onClicked: root.inventoryOpen = false }
                 }
@@ -370,7 +381,7 @@ ShellRoot {
                         width: 60; height: 63
                         Rectangle { anchors.fill: parent; anchors.margins: 2; color: "#40ffffff"; visible: appMouse.containsMouse || grid.currentIndex === tile.index }
                         Image { width: 36; height: 36; anchors.horizontalCenter: parent.horizontalCenter; y: 5; source: Quickshell.iconPath(tile.modelData.icon, "application-x-executable"); fillMode: Image.PreserveAspectFit; asynchronous: true }
-                        Text { x: 3; width: parent.width - 6; y: 43; text: tile.modelData.name; elide: Text.ElideRight; clip: true; horizontalAlignment: Text.AlignHCenter; color: "#181818"; font.family: mcFont.name; font.pixelSize: 10 }
+                        Text { x: 3; width: parent.width - 6; y: 43; text: tile.modelData.name; elide: Text.ElideRight; clip: true; horizontalAlignment: Text.AlignHCenter; color: MinecraftTheme.text; font.family: mcFont.name; font.pixelSize: 10 }
                         MouseArea { id: appMouse; anchors.fill: parent; hoverEnabled: true; acceptedButtons: Qt.LeftButton | Qt.RightButton; cursorShape: Qt.PointingHandCursor
                             onClicked: mouse => {
                                 if (root.editSlot >= 0) { root.setPin(root.editSlot, tile.modelData.id); root.inventoryOpen = false; }
@@ -381,7 +392,7 @@ ShellRoot {
                         ToolTip.visible: appMouse.containsMouse; ToolTip.delay: 450; ToolTip.text: tile.modelData.name
                     }
                 }
-                Text { text: root.results.length + " items  •  " + (root.editSlot >= 0 ? "Click an app to equip it" : "Click to launch  |  Right-click to equip selected slot"); color: "#424242"; font.family: mcFont.name; font.pixelSize: 12; Layout.fillWidth: true }
+                Text { text: root.results.length + " items  •  " + (root.editSlot >= 0 ? "Click an app to equip it" : "Click to launch  |  Right-click to equip selected slot"); color: MinecraftTheme.muted; font.family: mcFont.name; font.pixelSize: 12; Layout.fillWidth: true }
                 RowLayout {
                     Layout.fillWidth: true; spacing: 3
                     Repeater {

@@ -1,3 +1,4 @@
+// MINECRAFT GLOBAL THEME V1
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -52,18 +53,18 @@ Scope {
     }
     component Pixel: Text {
         font.family: fontLoader.status===FontLoader.Ready?fontLoader.name:"monospace"; font.pixelSize:14
-        color:"#353535"; textFormat:Text.PlainText; wrapMode:Text.WordWrap
+        color:MinecraftTheme.text; textFormat:Text.PlainText; wrapMode:Text.WordWrap
     }
     component Stone: Rectangle {
         id:b; property string label:""; property bool selected:false; signal clicked()
         implicitHeight:36; implicitWidth:100
-        color:!enabled?"#777777":selected?"#82965d":hover.containsMouse?"#9999bb":"#858585"
+        color:!enabled?"#777777":selected?MinecraftTheme.selected:hover.containsMouse?MinecraftTheme.hover:MinecraftTheme.button
         border.width:2; border.color:"#202020"
-        Rectangle {x:2;y:2;width:parent.width-4;height:2;color:"#dddddd"}
-        Rectangle {x:2;y:2;width:2;height:parent.height-4;color:"#dddddd"}
-        Rectangle {x:2;y:parent.height-4;width:parent.width-4;height:2;color:"#454545"}
-        Rectangle {x:parent.width-4;y:2;width:2;height:parent.height-4;color:"#454545"}
-        Pixel {anchors.fill:parent;anchors.margins:5;text:b.label;color:"white";horizontalAlignment:Text.AlignHCenter;verticalAlignment:Text.AlignVCenter;wrapMode:Text.NoWrap;fontSizeMode:Text.Fit;minimumPixelSize:9;style:Text.Outline;styleColor:"#454545"}
+        Rectangle {x:2;y:2;width:parent.width-4;height:2;color:MinecraftTheme.buttonRim}
+        Rectangle {x:2;y:2;width:2;height:parent.height-4;color:MinecraftTheme.buttonRim}
+        Rectangle {x:2;y:parent.height-4;width:parent.width-4;height:2;color:MinecraftTheme.buttonShadow}
+        Rectangle {x:parent.width-4;y:2;width:2;height:parent.height-4;color:MinecraftTheme.buttonShadow}
+        Pixel {anchors.fill:parent;anchors.margins:5;text:b.label;color:"white";horizontalAlignment:Text.AlignHCenter;verticalAlignment:Text.AlignVCenter;wrapMode:Text.NoWrap;fontSizeMode:Text.Fit;minimumPixelSize:9;style:Text.Outline;styleColor:MinecraftTheme.buttonShadow}
         MouseArea {
             id: hover
             anchors.fill: parent
@@ -89,7 +90,7 @@ Scope {
         Rectangle {
             id: frame
             anchors.fill: parent
-            color: "#c6c6c6"
+            color: MinecraftTheme.panel
             border.width: 3
             border.color: "#202020"
             focus: tools.opened
@@ -146,7 +147,7 @@ Scope {
                 anchors.rightMargin: 14
                 y: 62
                 height: Math.max(0, frame.height - y - 44)
-                color: "#b0b0b0"
+                color: MinecraftTheme.card
                 border.color: "#555555"
                 border.width: 2
                 clip: true
@@ -184,10 +185,10 @@ Scope {
                                 placeholderText: "Write something..."
                                 placeholderTextColor: "#aaaaaa"
                                 wrapMode: TextEdit.Wrap
-                                color: "white"
+                                color: MinecraftTheme.text
                                 font.family: fontLoader.name
                                 font.pixelSize: 15
-                                background: Rectangle { color: "#303030"; border.color: "#666666" }
+                                background: Rectangle { color: MinecraftTheme.field; border.color: "#666666" }
                                 onTextChanged: if (activeFocus) dirty = true
                             }
                         }
@@ -238,7 +239,7 @@ Scope {
                                 required property string modelData
                                 required property int index
                                 width: ListView.view.width; height: 46
-                                color: "#d0d0d0"; border.color: "#777777"
+                                color: MinecraftTheme.card; border.color: "#777777"
                                 Stone {
                                     id: deleteEntry
                                     anchors.right: parent.right; anchors.rightMargin: 4
@@ -318,9 +319,9 @@ Scope {
                                 readOnly: true
                                 text: tools.updates
                                 wrapMode: TextEdit.Wrap
-                                color: "white"
+                                color: MinecraftTheme.text
                                 font.family: "monospace"
-                                background: Rectangle { color: "#303030" }
+                                background: Rectangle { color: MinecraftTheme.field }
                             }
                         }
                     }

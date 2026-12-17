@@ -1,3 +1,4 @@
+// MINECRAFT GLOBAL THEME V1
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -70,7 +71,7 @@ Scope {
     Timer { interval: 4000; repeat: true; running: tray.opened; onTriggered: tray.refresh() }
     component Pixel: Text {
         font.family: fontLoader.status === FontLoader.Ready ? fontLoader.name : "monospace"
-        font.pixelSize: 13; color: "#e5e5e5"; textFormat: Text.PlainText
+        font.pixelSize: 13; color: MinecraftTheme.text; textFormat: Text.PlainText
     }
     component Stone: Rectangle {
         id: stone
@@ -79,11 +80,11 @@ Scope {
         property bool danger: false
         signal clicked()
         implicitWidth: 76; implicitHeight: 32
-        color: !enabled ? "#373737" : danger ? (pointer.containsMouse ? "#a84f4f" : "#783d3d") : selected ? "#596d3f" : pointer.containsMouse ? "#77778c" : "#535353"
+        color: !enabled ? "#373737" : danger ? (pointer.containsMouse ? "#a84f4f" : "#783d3d") : selected ? MinecraftTheme.selected : pointer.containsMouse ? MinecraftTheme.hover : MinecraftTheme.button
         border.width: 2; border.color: selected ? "#a4d16a" : "#171717"
-        Rectangle { x: 3; y: 3; width: parent.width-6; height: 2; color: "#a5a5a5" }
-        Rectangle { x: 3; y: parent.height-5; width: parent.width-6; height: 2; color: "#292929" }
-        Pixel { anchors.fill: parent; anchors.margins: 5; text: stone.label; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; fontSizeMode: Text.Fit; minimumPixelSize: 9; elide: Text.ElideRight }
+        Rectangle { x: 3; y: 3; width: parent.width-6; height: 2; color: MinecraftTheme.buttonRim }
+        Rectangle { x: 3; y: parent.height-5; width: parent.width-6; height: 2; color: MinecraftTheme.buttonShadow }
+        Pixel { anchors.fill: parent; anchors.margins: 5; text: stone.label; color: MinecraftTheme.buttonText; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; fontSizeMode: Text.Fit; minimumPixelSize: 9; elide: Text.ElideRight }
         MouseArea { id: pointer; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { MinecraftSoundHub.play("click"); stone.clicked() } }
     }
     Variants {
@@ -123,12 +124,12 @@ Scope {
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
         color: "transparent"
         Rectangle {
-            anchors.fill: parent; color: "#262626"; border.width: 3; border.color: "#929292"
+            anchors.fill: parent; color: MinecraftTheme.panel; border.width: 3; border.color: MinecraftTheme.edge
             ColumnLayout {
                 anchors.fill: parent; anchors.margins: 12; spacing: 7
                 RowLayout {
                     Layout.fillWidth: true
-                    Pixel { text: "System Tray"; color: "#ffff55"; font.pixelSize: 22; Layout.fillWidth: true }
+                    Pixel { text: "System Tray"; color: MinecraftTheme.heading; font.pixelSize: 22; Layout.fillWidth: true }
                     Stone { label: "Done"; onClicked: tray.opened = false }
                 }
                 RowLayout {
@@ -143,7 +144,7 @@ Scope {
                     contentWidth: availableWidth; ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
                     ColumnLayout {
                         width: scroll.availableWidth; spacing: 5
-                        Pixel { visible: tray.page === 0; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: "Open or use Menu for the app’s own Quit command. Close app requests termination; Force close stops it immediately."; color: "#bcbcbc" }
+                        Pixel { visible: tray.page === 0; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: "Open or use Menu for the app’s own Quit command. Close app requests termination; Force close stops it immediately."; color: MinecraftTheme.muted }
                         Pixel { visible: tray.page === 0 && !tray.trayItems.length; text: "No tray apps registered." }
                         Repeater {
                             model: tray.page === 0 ? tray.trayItems : []
@@ -151,7 +152,7 @@ Scope {
                                 id: iconRow
                                 required property var modelData
                                 readonly property var owner: tray.ownerFor(modelData)
-                                Layout.fillWidth: true; implicitHeight: 103; color: "#3b3b3b"; border.color: "#181818"; border.width: 2
+                                Layout.fillWidth: true; implicitHeight: 103; color: MinecraftTheme.card; border.color: "#181818"; border.width: 2
                                 ColumnLayout {
                                     anchors.fill: parent; anchors.margins: 6; spacing: 4
                                     Item {
@@ -178,22 +179,22 @@ Scope {
                                         Stone { label: "Close app"; Layout.fillWidth: true; enabled: !!iconRow.owner && !job.running; onClicked: tray.endOwner(iconRow.owner, false) }
                                         Stone { label: "Force close"; danger: true; Layout.fillWidth: true; enabled: !!iconRow.owner && !job.running; onClicked: tray.endOwner(iconRow.owner, true) }
                                     }
-                                    Pixel { Layout.fillWidth: true; text: iconRow.owner ? "Process: " + iconRow.owner.exe + " (" + iconRow.owner.pid + ")" : "Process not verified — use Menu or Running apps."; elide: Text.ElideRight; font.pixelSize: 10; color: "#bcbcbc" }
+                                    Pixel { Layout.fillWidth: true; text: iconRow.owner ? "Process: " + iconRow.owner.exe + " (" + iconRow.owner.pid + ")" : "Process not verified — use Menu or Running apps."; elide: Text.ElideRight; font.pixelSize: 10; color: MinecraftTheme.muted }
                                 }
                                 QsMenuAnchor { id: menu; menu: iconRow.modelData.menu; anchor.item: iconRow }
                             }
                         }
-                        Pixel { visible: tray.page === 1; text: "Open windows"; color: "#ffff55"; font.pixelSize: 16 }
+                        Pixel { visible: tray.page === 1; text: "Open windows"; color: MinecraftTheme.heading; font.pixelSize: 16 }
                         Pixel { visible: tray.page === 1 && !tray.windows.length; text: "No open windows." }
                         Repeater {
                             model: tray.page === 1 ? tray.windows : []
                             delegate: Rectangle {
                                 id: winRow
                                 required property var modelData
-                                Layout.fillWidth: true; implicitHeight: 82; color: "#383838"; border.width: 2; border.color: "#171717"
+                                Layout.fillWidth: true; implicitHeight: 82; color: MinecraftTheme.card; border.width: 2; border.color: "#171717"
                                 ColumnLayout {
                                     anchors.fill: parent; anchors.margins: 6; spacing: 4
-                                    Pixel { Layout.fillWidth: true; text: winRow.modelData.name + "  |  World " + winRow.modelData.workspace; elide: Text.ElideRight; color: "#ffffd0" }
+                                    Pixel { Layout.fillWidth: true; text: winRow.modelData.name + "  |  World " + winRow.modelData.workspace; elide: Text.ElideRight; color: MinecraftTheme.text }
                                     Pixel { Layout.fillWidth: true; text: winRow.modelData.title; elide: Text.ElideRight; font.pixelSize: 11 }
                                     RowLayout {
                                         Layout.fillWidth: true; spacing: 4
@@ -204,18 +205,18 @@ Scope {
                                 }
                             }
                         }
-                        Pixel { visible: tray.page === 1; text: "Background tray apps"; color: "#ffff55"; font.pixelSize: 16 }
-                        Pixel { visible: tray.page === 1; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: "For a normal quit, use the tray app's menu. Only verified tray process owners are listed here."; color: "#bcbcbc"; font.pixelSize: 11 }
+                        Pixel { visible: tray.page === 1; text: "Background tray apps"; color: MinecraftTheme.heading; font.pixelSize: 16 }
+                        Pixel { visible: tray.page === 1; Layout.fillWidth: true; wrapMode: Text.WordWrap; text: "For a normal quit, use the tray app's menu. Only verified tray process owners are listed here."; color: MinecraftTheme.muted; font.pixelSize: 11 }
                         Pixel { visible: tray.page === 1 && !tray.background.length; text: "No identifiable background tray apps." }
                         Repeater {
                             model: tray.page === 1 ? tray.background : []
                             delegate: Rectangle {
                                 id: bgRow
                                 required property var modelData
-                                Layout.fillWidth: true; implicitHeight: 82; color: "#383838"; border.width: 2; border.color: "#171717"
+                                Layout.fillWidth: true; implicitHeight: 82; color: MinecraftTheme.card; border.width: 2; border.color: "#171717"
                                 ColumnLayout {
                                     anchors.fill: parent; anchors.margins: 6; spacing: 4
-                                    Pixel { Layout.fillWidth: true; text: bgRow.modelData.name; elide: Text.ElideRight; color: "#ffffd0" }
+                                    Pixel { Layout.fillWidth: true; text: bgRow.modelData.name; elide: Text.ElideRight; color: MinecraftTheme.text }
                                     Pixel { Layout.fillWidth: true; text: bgRow.modelData.exe + "  PID " + bgRow.modelData.pid; elide: Text.ElideRight; font.pixelSize: 11 }
                                     RowLayout {
                                         Layout.fillWidth: true; spacing: 4
@@ -228,7 +229,7 @@ Scope {
                     }
                 }
                 Rectangle {
-                    visible: !!tray.pending; Layout.fillWidth: true; implicitHeight: confirmBox.implicitHeight+12; color: "#573232"; border.color: "#a85b5b"; border.width: 2
+                    visible: !!tray.pending; Layout.fillWidth: true; implicitHeight: confirmBox.implicitHeight+12; color: MinecraftTheme.warning; border.color: "#a85b5b"; border.width: 2
                     ColumnLayout {
                         id: confirmBox; anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top; anchors.margins: 6
                         Pixel { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: tray.pending ? "End " + tray.pending.label + "? Unsaved work and other windows of this process may be lost." : "" }
@@ -239,7 +240,7 @@ Scope {
                         }
                     }
                 }
-                Pixel { visible: !!tray.message; Layout.fillWidth: true; text: tray.message; wrapMode: Text.WordWrap; font.pixelSize: 11; color: "#e0cda0" }
+                Pixel { visible: !!tray.message; Layout.fillWidth: true; text: tray.message; wrapMode: Text.WordWrap; font.pixelSize: 11; color: MinecraftTheme.warningText }
             }
         }
     }

@@ -1,3 +1,4 @@
+// MINECRAFT GLOBAL THEME V1
 import QtQuick
 import Qt.labs.settings 1.0 as LocalSettings
 import Quickshell
@@ -63,14 +64,14 @@ Scope {
                         id: frame
                         width: parent.width; height: parent.height
                         x: 0
-                        color: "#151515"; border.color: "#080808"; border.width: 2
-                        Rectangle { anchors.fill: parent; anchors.margins: 3; color: "#242424"; border.color: "#88816b"; border.width: 2 }
+                        color: MinecraftTheme.outer; border.color: "#080808"; border.width: 2
+                        Rectangle { anchors.fill: parent; anchors.margins: 3; color: MinecraftTheme.panel; border.color: "#88816b"; border.width: 2 }
                         Rectangle { x: 5; y: 5; width: parent.width - 10; height: 2; color: "#b0a58a" }
                         Rectangle { x: 5; y: 5; width: 2; height: parent.height - 10; color: "#b0a58a" }
                         Rectangle { x: 5; y: parent.height - 7; width: parent.width - 10; height: 2; color: "#494338" }
                         Rectangle { x: parent.width - 7; y: 5; width: 2; height: parent.height - 10; color: "#494338" }
                         Rectangle {
-                            x: 12; y: 15; width: 48; height: 48; color: "#373737"; border.color: "#777777"
+                            x: 12; y: 15; width: 48; height: 48; color: MinecraftTheme.card; border.color: "#777777"
                             Image {
                                 anchors.fill: parent; anchors.margins: 5
                                 source: toast.note.image || (toast.note.appIcon ? (toast.note.appIcon.startsWith("/") ? "file://" + toast.note.appIcon : Quickshell.iconPath(toast.note.appIcon, "dialog-information")) : Quickshell.iconPath("dialog-information"))
@@ -80,11 +81,11 @@ Scope {
                         Column {
                             id: messageColumn
                             x: 70; y: 10; width: parent.width - 100; spacing: 4
-                            Text { width: parent.width; text: toast.note.appName || "Advancement Made!"; color: "#ffff55"; font.family: pixelFont.name; font.pixelSize: 13; elide: Text.ElideRight; textFormat: Text.PlainText }
-                            Text { width: parent.width; text: toast.note.summary; color: "#ffffff"; font.family: pixelFont.name; font.pixelSize: 14; wrapMode: Text.WrapAnywhere; maximumLineCount: 2; elide: Text.ElideRight; textFormat: Text.PlainText }
-                            Text { width: parent.width; visible: text.length > 0; text: toast.note.body; color: "#c6c6c6"; font.family: pixelFont.name; font.pixelSize: 12; wrapMode: Text.WrapAnywhere; maximumLineCount: 3; elide: Text.ElideRight; textFormat: Text.PlainText }
+                            Text { width: parent.width; text: toast.note.appName || "Advancement Made!"; color: MinecraftTheme.heading; font.family: pixelFont.name; font.pixelSize: 13; elide: Text.ElideRight; textFormat: Text.PlainText }
+                            Text { width: parent.width; text: toast.note.summary; color: MinecraftTheme.text; font.family: pixelFont.name; font.pixelSize: 14; wrapMode: Text.WrapAnywhere; maximumLineCount: 2; elide: Text.ElideRight; textFormat: Text.PlainText }
+                            Text { width: parent.width; visible: text.length > 0; text: toast.note.body; color: MinecraftTheme.muted; font.family: pixelFont.name; font.pixelSize: 12; wrapMode: Text.WrapAnywhere; maximumLineCount: 3; elide: Text.ElideRight; textFormat: Text.PlainText }
                         }
-                        Text { anchors.top: parent.top; anchors.right: parent.right; anchors.margins: 10; text: "X"; color: hover.containsMouse ? "#ffffff" : "#888888"; font.family: pixelFont.name; font.pixelSize: 12 }
+                        Text { anchors.top: parent.top; anchors.right: parent.right; anchors.margins: 10; text: "X"; color: hover.containsMouse ? MinecraftTheme.text : MinecraftTheme.muted; font.family: pixelFont.name; font.pixelSize: 12 }
                         MouseArea { id: hover; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { MinecraftSoundHub.play("click"); toast.note.dismiss() } }
                     }
                     Timer {

@@ -1,3 +1,4 @@
+// MINECRAFT GLOBAL THEME V1
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -73,24 +74,24 @@ Scope {
             Behavior on opacity { NumberAnimation { duration: 150; easing.type: Easing.OutQuad } }
             Rectangle {
                 anchors.fill: parent; color: "#151515"
-                Rectangle { anchors.fill: parent; anchors.margins: 3; color: "#c6c6c6" }
-                Rectangle { x: 4; y: 4; width: parent.width-8; height: 3; color: "#ffffff" }
-                Rectangle { x: 4; y: 4; width: 3; height: parent.height-8; color: "#ffffff" }
-                Rectangle { x: parent.width-7; y: 4; width: 3; height: parent.height-8; color: "#555555" }
-                Rectangle { x: 4; y: parent.height-7; width: parent.width-8; height: 3; color: "#555555" }
+                Rectangle { anchors.fill: parent; anchors.margins: 3; color: MinecraftTheme.panel }
+                Rectangle { x: 4; y: 4; width: parent.width-8; height: 3; color: MinecraftTheme.highlight }
+                Rectangle { x: 4; y: 4; width: 3; height: parent.height-8; color: MinecraftTheme.highlight }
+                Rectangle { x: parent.width-7; y: 4; width: 3; height: parent.height-8; color: MinecraftTheme.shadow }
+                Rectangle { x: 4; y: parent.height-7; width: parent.width-8; height: 3; color: MinecraftTheme.shadow }
                 Text {
                     x: 15; y: 12; text: osd.kind
-                    color: "#353535"; font.family: fontLoader.name; font.pixelSize: 17
+                    color: MinecraftTheme.text; font.family: fontLoader.name; font.pixelSize: 17
                 }
                 Text {
                     anchors.right: parent.right; anchors.rightMargin: 15; y: 12
                     text: osd.muted ? "Muted" : osd.amount + "%"
-                    color: "#353535"; font.family: fontLoader.name; font.pixelSize: 17
+                    color: MinecraftTheme.text; font.family: fontLoader.name; font.pixelSize: 17
                 }
                 // A segmented experience-style progress bar.
                 Rectangle {
                     x: 15; y: 42; width: parent.width-30; height: 24
-                    color: "#282828"; border.width: 2; border.color: "#151515"
+                    color: MinecraftTheme.field; border.width: 2; border.color: "#151515"
                     Row {
                         anchors.fill: parent; anchors.margins: 4; spacing: 2
                         Repeater {
@@ -98,7 +99,7 @@ Scope {
                             delegate: Rectangle {
                                 required property int index
                                 width: (parent.width - 38) / 20; height: parent.height
-                                color: index < Math.round(20 * Math.min(1, osd.amount / 100)) && !osd.muted ? "#78b93e" : "#4a4a4a"
+                                color: index < Math.round(20 * Math.min(1, osd.amount / 100)) && !osd.muted ? "#78b93e" : MinecraftTheme.card
                                 Rectangle { width: parent.width; height: 2; color: Qt.lighter(parent.color, 1.4) }
                             }
                         }

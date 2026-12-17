@@ -1,3 +1,4 @@
+// MINECRAFT GLOBAL THEME V1
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -15,7 +16,7 @@ Scope {
     FontLoader { id: pixel; source: Qt.resolvedUrl("assets/font/Minecraft.otf") }
     component Pixel: Text {
         font.family: pixel.status === FontLoader.Ready ? pixel.name : "monospace"
-        font.pixelSize: 13; color: "#353535"; elide: Text.ElideRight
+        font.pixelSize: 13; color: MinecraftTheme.text; elide: Text.ElideRight
         verticalAlignment: Text.AlignVCenter; horizontalAlignment: Text.AlignHCenter
         textFormat: Text.PlainText
     }
@@ -25,13 +26,13 @@ Scope {
         property bool selected: false
         signal clicked()
         Layout.fillWidth: true; implicitHeight: 34; implicitWidth: 90
-        color: !enabled ? "#777777" : selected ? "#82965d" : hover.hovered ? "#9999bb" : "#858585"
+        color: !enabled ? "#777777" : selected ? MinecraftTheme.selected : hover.hovered ? MinecraftTheme.hover : MinecraftTheme.button
         border.width: 2; border.color: "#202020"
-        Rectangle { x: 2; y: 2; width: parent.width-4; height: 2; color: "#dddddd" }
-        Rectangle { x: 2; y: 2; width: 2; height: parent.height-4; color: "#dddddd" }
-        Rectangle { x: 2; y: parent.height-4; width: parent.width-4; height: 2; color: "#454545" }
-        Rectangle { x: parent.width-4; y: 2; width: 2; height: parent.height-4; color: "#454545" }
-        Pixel { anchors.fill: parent; anchors.margins: 5; text: stone.label; color: "white"; fontSizeMode: Text.Fit; minimumPixelSize: 9; style: Text.Outline; styleColor: "#454545" }
+        Rectangle { x: 2; y: 2; width: parent.width-4; height: 2; color: MinecraftTheme.buttonRim }
+        Rectangle { x: 2; y: 2; width: 2; height: parent.height-4; color: MinecraftTheme.buttonRim }
+        Rectangle { x: 2; y: parent.height-4; width: parent.width-4; height: 2; color: MinecraftTheme.buttonShadow }
+        Rectangle { x: parent.width-4; y: 2; width: 2; height: parent.height-4; color: MinecraftTheme.buttonShadow }
+        Pixel { anchors.fill: parent; anchors.margins: 5; text: stone.label; color: "white"; fontSizeMode: Text.Fit; minimumPixelSize: 9; style: Text.Outline; styleColor: MinecraftTheme.buttonShadow }
         HoverHandler { id: hover; blocking: false; cursorShape: stone.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor }
         TapHandler { onTapped: { MinecraftSoundHub.play("click"); stone.clicked() } }
     }
@@ -92,11 +93,11 @@ Scope {
                     }
                     Rectangle {
                         visible: win.opened; anchors.top: parent.top; anchors.horizontalCenter: parent.horizontalCenter
-                        width: win.width; height: 236; color: "#c6c6c6"; border.width: 3; border.color: "#202020"
+                        width: win.width; height: 236; color: MinecraftTheme.panel; border.width: 3; border.color: "#202020"
                         Rectangle { x: 4; y: 4; width: parent.width-8; height: 2; color: "white" }
                         Rectangle { x: 4; y: 4; width: 2; height: parent.height-8; color: "white" }
-                        Rectangle { x: parent.width-6; y: 4; width: 2; height: parent.height-8; color: "#555555" }
-                        Rectangle { x: 4; y: parent.height-6; width: parent.width-8; height: 2; color: "#555555" }
+                        Rectangle { x: parent.width-6; y: 4; width: 2; height: parent.height-8; color: MinecraftTheme.shadow }
+                        Rectangle { x: 4; y: parent.height-6; width: parent.width-8; height: 2; color: MinecraftTheme.shadow }
                         ColumnLayout {
                             anchors.fill: parent; anchors.margins: 12; spacing: 5
                             Pixel { text: "Game Menu"; font.pixelSize: 20; Layout.fillWidth: true; Layout.preferredHeight: 25 }

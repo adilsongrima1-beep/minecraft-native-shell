@@ -95,6 +95,16 @@ bash install.sh
 
 The installer detects the distribution, checks missing commands, offers the appropriate package-manager command, and installs the shell locally. It keeps existing Quickshell variants, refuses to overwrite an installed Minecraft shell, and never enables new package repositories automatically. You may opt in to startup and shortcuts for Lua or legacy Hyprland configurations. Back up your desktop first and review shortcut conflicts; disable your old shell and notification daemon manually before starting Minecraft Shell.
 
+### First installation: Craft Your Desktop
+
+Run `bash install.sh` from the clone. The installer checks dependencies and opens a pixel-styled PyQt6 wizard before copying the shell. Pick a preset, adjust the hotbar and HUD, choose nine pinned apps, select a wallpaper and configure widgets, alerts, sounds, cursor and controls. The preview illustrates the layout. You can jump between pages or return with Back. Close the window to cancel before installing. Packages you already agreed to install remain installed.
+
+- **Existing installation:** run `python3 setup.py --preview` in the clone to try the wizard without writing files. PyQt6 is required (CachyOS: `sudo pacman -S python-pyqt6`). The normal installer refuses to overwrite an existing shell.
+- **Defaults or headless install:** `bash install.sh --defaults` skips the wizard. Integration stays off unless requested with `--integrate lua` or `--integrate legacy`.
+- **Integration:** choose your Hyprland format before enabling autostart or keybindings. Both are optional. Launching immediately is also optional. Stop other shells and notification services first. Selected wallpaper files are copied locally and restored using swaybg.
+- **After installation:** ordinary preferences remain in Options. Panel details are applied to the new shell files at install time. There is no separate Setup tab. Vault5 and screen lock software are separate installs.
+- **Removing the earlier experimental tab:** if you installed the old updater, run `python3 ~/update-setup.py remove` with that original script, then restart Minecraft Shell. It checks for later edits before restoring. Skip this if you already rolled back.
+
 ### Distribution compatibility
 
 | Distribution | Installer route | Status |
